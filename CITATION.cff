@@ -1,0 +1,158 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark documentation, please cite this repository and the associated scientific references."
+title: "Benchmarking ESM-2 Protein Language Model Representations for HIV-1 Drug Resistance Prediction: A Comparative Study of Mutation-Based and Protein Language Model Approaches"
+version: 2.2.0
+date-released: 2026-12-02
+license: MIT
+authors:
+  - given-names: "Jyothika A P"
+  - given-names: "Divya Srija"
+repository-code: "https://github.com/jyothikacodes/HIV-ESM2-Research"
+keywords:
+  - HIV-1 drug resistance
+  - protein language models
+  - ESM-2
+  - mutation encoding
+  - sequence preprocessing
+  - sequence clustering
+references:
+  - type: article
+    authors:
+      - family-names: "Farquhar"
+        given-names: "Hayden"
+    title: "Protein language model embeddings improve HIV drug resistance prediction: a comprehensive benchmark with attention-based interpretability"
+    journal: "Bioinformatics"
+    volume: 42
+    issue: 5
+    pages: "btag260"
+    year: 2026
+    doi: "10.1093/bioinformatics/btag260"
+  - type: article
+    authors:
+      - family-names: "Lin"
+        given-names: "Zeming"
+      - family-names: "Akin"
+        given-names: "Halil"
+      - family-names: "Rao"
+        given-names: "Roshan"
+      - family-names: "Hie"
+        given-names: "Brian"
+      - family-names: "Zhu"
+        given-names: "Zhongkai"
+      - family-names: "Lu"
+        given-names: "Wenting"
+      - family-names: "Smetanin"
+        given-names: "Nikita"
+      - family-names: "Verkuil"
+        given-names: "Robert"
+      - family-names: "Kabeli"
+        given-names: "Ori"
+      - family-names: "Shmueli"
+        given-names: "Yaniv"
+      - family-names: "dos Santos Costa"
+        given-names: "Allan"
+      - family-names: "Fazel-Zarandi"
+        given-names: "Maryam"
+      - family-names: "Sercu"
+        given-names: "Tom"
+      - family-names: "Candido"
+        given-names: "Salvatore"
+      - family-names: "Rives"
+        given-names: "Alexander"
+    title: "Evolutionary-scale prediction of atomic-level protein structure with a language model"
+    journal: "Science"
+    volume: 379
+    issue: 6637
+    start: 1123
+    end: 1130
+    year: 2023
+    doi: "10.1126/science.ade2574"
+    url: "https://github.com/facebookresearch/esm"
+  - type: article
+    authors:
+      - family-names: "Rhee"
+        given-names: "Soo-Yon"
+      - family-names: "Gonzales"
+        given-names: "Matthew J."
+      - family-names: "Kantor"
+        given-names: "Rami"
+      - family-names: "Betts"
+        given-names: "Bradley J."
+      - family-names: "Ravela"
+        given-names: "Jaideep"
+      - family-names: "Shafer"
+        given-names: "Robert W."
+    title: "Human immunodeficiency virus reverse transcriptase and protease sequence database"
+    journal: "Nucleic Acids Research"
+    volume: 31
+    issue: 1
+    start: 298
+    end: 303
+    year: 2003
+    doi: "10.1093/nar/gkg100"
+    url: "https://hivdb.stanford.edu/pages/genopheno.dataset.html"
+  - type: article
+    authors:
+      - family-names: "Ratner"
+        given-names: "Lee"
+      - family-names: "Haseltine"
+        given-names: "William"
+      - family-names: "Patarca"
+        given-names: "Roberto"
+      - family-names: "Livak"
+        given-names: "Kenneth J."
+      - family-names: "Starcich"
+        given-names: "Bruno"
+      - family-names: "Josephs"
+        given-names: "Steven F."
+      - family-names: "Doran"
+        given-names: "Ellen R."
+      - family-names: "Rafalski"
+        given-names: "J. Antoni"
+      - family-names: "Whitehorn"
+        given-names: "Erik A."
+      - family-names: "Baumeister"
+        given-names: "Katrin"
+      - family-names: "Ivanoff"
+        given-names: "Lucinda"
+      - family-names: "Petteway"
+        given-names: "Stephen R., Jr."
+      - family-names: "Pearson"
+        given-names: "Mark L."
+      - family-names: "Lautenberger"
+        given-names: "James A."
+      - family-names: "Papas"
+        given-names: "Takis S."
+      - family-names: "Ghrayeb"
+        given-names: "John"
+      - family-names: "Chang"
+        given-names: "Nancy T."
+      - family-names: "Gallo"
+        given-names: "Robert C."
+      - family-names: "Wong-Staal"
+        given-names: "Flossie"
+    title: "Complete nucleotide sequence of the AIDS virus, HTLV-III"
+    journal: "Nature"
+    volume: 313
+    issue: 6000
+    start: 277
+    end: 284
+    year: 1985
+    doi: "10.1038/313277a0"
+  - type: generic
+    authors:
+      - family-names: "Korber"
+        given-names: "Bette T."
+      - family-names: "Foley"
+        given-names: "Brian T."
+      - family-names: "Kuiken"
+        given-names: "Carla"
+      - family-names: "Pillai"
+        given-names: "Satish K."
+      - family-names: "Sodroski"
+        given-names: "Joseph G."
+    title: "Numbering Positions in HIV Relative to HXB2CG"
+    collection-title: "Human Retroviruses and AIDS: A Compilation and Analysis"
+    publisher:
+      name: "Theoretical Biology and Biophysics Group, Los Alamos National Laboratory"
+    year: 1998

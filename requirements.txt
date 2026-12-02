@@ -1,0 +1,33 @@
+# ==============================================================================
+# HIV-ESM2-EnhancedResearch — Mandatory CPU Dependencies (Untested Clean Install)
+# ==============================================================================
+# Tier 1 (Standard-library preprocessing & tests — 0 external packages):
+#   - src/preprocessing/unified_preprocessing.py
+#   - scripts/verify_preprocessing_pipeline.py
+#   - tests/test_unified_preprocessing.py (14/14 passing in working tree)
+#
+# Tier 2a (This file — Mandatory CPU biological baseline dependencies):
+#   Required by scripts/run_biological_baselines.py (via src/data_processing.py
+#   and src/feature_engineering.py's top-level tqdm import).
+#   NOTE: Version bounds below are conservative compatibility estimates based on
+#   observed API usage, NOT tested via clean installation in this environment.
+# ==============================================================================
+
+numpy>=1.26,<3.0          # Conservative 1.26+/2.x bound; see Tier 3 note for fair-esm
+pandas>=2.0,<3.0          # Keeps <3.0 to avoid untested pandas 3.0 breaking changes
+scikit-learn>=1.4.0,<2.0  # >=1.4.0 required for root_mean_squared_error
+scipy>=1.11,<2.0
+tqdm>=4.65,<5.0           # Imported at top level by src/feature_engineering.py
+
+# ==============================================================================
+# Tier 2b — Optional Plotting, FASTA, and XGBoost Extras (CPU)
+# Uncomment only if using visualization, FASTA parsing, or XGBoost baselines:
+#   matplotlib>=3.6.0,<4.0  # >=3.6.0 required for 'seaborn-v0_8-whitegrid' style
+#   seaborn>=0.12,<1.0      # Used by src/visualization.py
+#   xgboost>=2.0,<4.0       # Used by src/models/legacy_models.py (optional import)
+#   biopython>=1.81,<2.0    # Lazy-imported only by src/data_processing.py:load_fasta
+# ==============================================================================
+#
+# Tier 3 — Optional ESM-2 Embedding / PyTorch GPU Workflow:
+#   Kept separate in requirements-esm2.txt and docs/reproducibility.md.
+# ==============================================================================

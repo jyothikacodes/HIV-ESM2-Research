@@ -1,0 +1,71 @@
+{
+  "pipeline_version": "1.0.0-unified",
+  "description": "Unified, leakage-safe sequence preprocessing and coordinate mapping",
+  "raw_files_preservation": {
+    "PR": {
+      "file_name": "PI_DataSet.txt",
+      "relative_path": "data/raw/PI_DataSet.txt",
+      "records": 2171,
+      "sha256": "6fd96655bf8d5314dde46ceb014d86e5e023a505309a6ed77a3e4f9be46be1b5"
+    },
+    "NRTI": {
+      "file_name": "NRTI_DataSet.txt",
+      "relative_path": "data/raw/NRTI_DataSet.txt",
+      "records": 1867,
+      "sha256": "459a4c49f49b7ef960fc8da1ed2fe1c2fec68b04cc78be675a1fa83de7295fa0"
+    },
+    "NNRTI": {
+      "file_name": "NNRTI_DataSet.txt",
+      "relative_path": "data/raw/NNRTI_DataSet.txt",
+      "records": 2272,
+      "sha256": "753bf2da2b323735cc5b310d903590e01ef481cbbbee6c30a3177c9c6db57a66"
+    }
+  },
+  "tdf_deduplication": {
+    "raw_valid_records": 1548,
+    "deduplicated_records": 1525,
+    "collapsed_groups": 23,
+    "derived_file": "data/derived/tdf_deduplicated.csv"
+  },
+  "datasets": {
+    "PR": {
+      "gene": "PR",
+      "record_count": 2171,
+      "invariant_failures": 0,
+      "parsing_warnings": 0,
+      "unique_biological_profiles": 2122,
+      "unique_esm2_sequences": 2121,
+      "collapsed_esm2_sequences": 1,
+      "distinct_profiles_collapsed": 2,
+      "num_cv_clusters": 2121,
+      "max_cluster_size": 4,
+      "mean_cluster_size": 1.024
+    },
+    "NRTI": {
+      "gene": "RT",
+      "record_count": 1867,
+      "invariant_failures": 0,
+      "parsing_warnings": 0,
+      "unique_biological_profiles": 1827,
+      "unique_esm2_sequences": 1827,
+      "collapsed_esm2_sequences": 0,
+      "distinct_profiles_collapsed": 0,
+      "num_cv_clusters": 1827,
+      "max_cluster_size": 3,
+      "mean_cluster_size": 1.022
+    },
+    "NNRTI": {
+      "gene": "RT",
+      "record_count": 2272,
+      "invariant_failures": 0,
+      "parsing_warnings": 0,
+      "unique_biological_profiles": 2135,
+      "unique_esm2_sequences": 2132,
+      "collapsed_esm2_sequences": 2,
+      "distinct_profiles_collapsed": 5,
+      "num_cv_clusters": 2132,
+      "max_cluster_size": 14,
+      "mean_cluster_size": 1.066
+    }
+  }
+}

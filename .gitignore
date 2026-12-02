@@ -1,0 +1,129 @@
+# ==============================================================================
+# HIV-ESM2-EnhancedResearch .gitignore
+# Excludes restricted datasets, large embeddings, model weights, checkpoints,
+# environment artifacts, secrets, and caches.
+# ==============================================================================
+
+# Data exclusions (raw Stanford HIVDB files, derived isolate CSVs, and OOF predictions)
+data/raw/
+data/processed/
+data/embeddings/
+data/derived/*.csv
+data/*.txt
+data/*.csv
+data/*.tsv
+data/*.fasta
+data/*.fa
+data/*.gz
+!data/README.md
+results/biological_baseline/*_oof_predictions.csv
+
+# Protein sequences and raw formats
+*.fasta
+*.fa
+*.fastq
+
+# Model weights, checkpoints, and serialized artifacts
+*.pt
+*.pth
+*.bin
+*.pkl
+*.pickle
+*.joblib
+models/
+!src/models/
+results/checkpoints/
+results/**/checkpoints/
+
+# Precomputed embeddings (large arrays)
+*.npy
+*.npz
+embeddings/
+
+# Archives and historical unvalidated blobs
+*.zip
+*.tar
+*.tar.gz
+*.7z
+results.zip
+results/explainability_combined_scores.csv
+results/topk_residues_per_sequence.csv
+
+# Python environments and compilation caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Secrets and local credentials
+.env
+.env.*
+*.pem
+*.key
+id_rsa
+*secret*
+*credential*
+
+# Testing, coverage, and linting
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+.cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+
+# IDE and OS artifacts
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs and temporary execution files
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Explicit whitelist of configuration and dependency files
+!requirements.txt
+!requirements-colab.txt
+!environment.yml
