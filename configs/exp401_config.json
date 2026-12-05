@@ -1,0 +1,73 @@
+{
+  "experiment_name": "EXP-401_JOINT_MULTIDRUG_ARCHITECTURE",
+  "version": "3.0.0",
+  "data_paths": {
+    "raw_dir": "data/raw",
+    "processed_dir": "data/processed",
+    "embeddings_dir": "data/embeddings",
+    "reference_embeddings_dir": "data/embeddings/reference",
+    "crosswalk_csv": "data/derived/crosswalk_sample_to_sequence.csv",
+    "splits_dir": "data/splits",
+    "output_dir": "outputs/exp401"
+  },
+  "drug_order": [
+    "ATV", "DRV", "FPV", "IDV", "LPV", "NFV", "SQV", "TPV",
+    "3TC", "ABC", "AZT", "D4T", "DDI", "TDF",
+    "EFV", "ETR", "NVP", "RPV"
+  ],
+  "drug_to_class": {
+    "ATV": "PI", "DRV": "PI", "FPV": "PI", "IDV": "PI",
+    "LPV": "PI", "NFV": "PI", "SQV": "PI", "TPV": "PI",
+    "3TC": "NRTI", "ABC": "NRTI", "AZT": "NRTI", "D4T": "NRTI", "DDI": "NRTI", "TDF": "NRTI",
+    "EFV": "NNRTI", "ETR": "NNRTI", "NVP": "NNRTI", "RPV": "NNRTI"
+  },
+  "drug_to_gene": {
+    "ATV": "PI", "DRV": "PI", "FPV": "PI", "IDV": "PI",
+    "LPV": "PI", "NFV": "PI", "SQV": "PI", "TPV": "PI",
+    "3TC": "RT", "ABC": "RT", "AZT": "RT", "D4T": "RT", "DDI": "RT", "TDF": "RT",
+    "EFV": "RT", "ETR": "RT", "NVP": "RT", "RPV": "RT"
+  },
+  "resistant_cutoff_fc": 3.0,
+  "seeds": [42, 123, 456, 789, 101112],
+  "splits": {
+    "track_b": {
+      "name": "Unified 3-Fold Exact-Sequence-Disjoint Cross-Validation",
+      "n_splits": 3,
+      "group_key": "sequence_hash_md5",
+      "random_state": 42
+    },
+    "track_a": {
+      "name": "Unified 5-Fold Isolate-Disjoint Cross-Validation",
+      "n_splits": 5,
+      "group_key": "canonical_isolate_id",
+      "random_state": 42
+    },
+    "internal_validation_fraction": 0.15
+  },
+  "model": {
+    "d_in": 1280,
+    "d_model": 256,
+    "n_heads": 4,
+    "d_ff": 512,
+    "max_seq_len": 240,
+    "num_drugs": 18,
+    "num_classes": 3,
+    "num_genes": 2,
+    "dropout": 0.15,
+    "gamma_init": 0.5
+  },
+  "training": {
+    "precision": "float32",
+    "optimizer": "AdamW",
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "grad_clip_max_norm": 1.0,
+    "batch_size": 64,
+    "max_epochs": 30,
+    "early_stopping_patience": 8,
+    "scheduler": "ReduceLROnPlateau(mode='max', factor=0.5, patience=3, min_lr=1e-5)",
+    "loss_binary": "masked BCEWithLogitsLoss (equal per-drug mean across active tasks)",
+    "loss_continuous_weight": 0.5,
+    "loss_continuous": "masked SmoothL1Loss(beta=0.5) on log10(clip(FC, 0.01, None))"
+  }
+}

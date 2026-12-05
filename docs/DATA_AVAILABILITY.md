@@ -1,20 +1,22 @@
-# Data Availability Statement
+# Data Availability & Access Policy
 
-## Public Repository Policy
-To respect Stanford HIVDB data provenance and repository scope guidelines, this repository does **not** distribute raw Stanford HIVDB flat files (`data/raw/`), precomputed ESM-2 embedding tensors (`data/embeddings/`), isolate-level derived tables (`data/derived/tdf_deduplicated.csv`, `data/derived/cv_clusters_{pr,nrti,nnrti}.csv`), or per-isolate OOF label files (`results/biological_baseline/*_oof_predictions.csv`). Derived isolate-level cluster and deduplication CSVs are omitted from the public release pending Stanford HIVDB redistribution permission. The repository distributes preprocessing and baseline code, the aggregate preprocessing manifest (`data/derived/preprocessing_manifest.json`), dependency specifications, and preserved aggregate result tables (`results/`).
+## 1. Public Research Data (Included in Repository)
 
-## Source Data Access
-The genotype-phenotype datasets evaluated in this study are publicly accessible from the **Stanford University HIV Drug Resistance Database (HIVDB)**:
-- **URL:** https://hivdb.stanford.edu/pages/genopheno.dataset.html
-- **Target Files:**
-  - `PI_DataSet.txt` (Protease, canonical codons 1–99; 2,171 raw records)
-  - `NRTI_DataSet.txt` (Reverse Transcriptase, canonical codons 1–240; 1,867 raw records)
-  - `NNRTI_DataSet.txt` (Reverse Transcriptase, canonical codons 1–240; 2,272 raw records)
+This repository publishes **derived aggregate scientific outputs and split verification manifests** directly under `results/` and `data/derived/`:
 
-## Local Generation & Reproduction Workflow
-1. Place the downloaded raw flat files in `data/raw/` (or set `HIV_RAW_DATA_DIR` for `verify_preprocessing_pipeline.py`).
-2. Generate `tdf_deduplicated.csv` and `cv_clusters_{pr,nrti,nnrti}.csv` locally and verify cluster/hash integrity:
-   ```bash
-   python3 -B scripts/verify_preprocessing_pipeline.py
-   ```
-3. Optionally regenerate biological baseline OOF CSVs (`python3 -B scripts/run_biological_baselines.py`) or extract ESM-2 embeddings (`python3 -B scripts/extract_esm2_embeddings.py`).
+- [`data/derived/exp401_split_verification_summary.json`](../data/derived/exp401_split_verification_summary.json): Verified cohort counts (`5,846` evaluated panels, `28,164` finite drug-phenotype labels, `4,373` canonical isolates, `4,017` unique sequence MD5 hashes), cross-fold crossing audits (`0` for Track B), and per-drug / per-fold class balance.
+- [`results/summary/`](../results/summary/), [`results/per_drug/`](../results/per_drug/), [`results/calibration/`](../results/calibration/), [`results/statistics/`](../results/statistics/), [`results/performance/`](../results/performance/): Complete audited metrics across all models, seeds, 5-seed ensembles, 18 drugs, 10-bin reliability diagrams, and cluster-bootstrap hypothesis tests ($B=10{,}000$).
+
+## 2. External Data Required for Full Reproduction (Tier 2)
+
+Due to third-party redistribution terms and artifact size (~`16–20 GB` uncompressed float32 embeddings plus `800+` neural checkpoints), the following files are **excluded from Git**:
+
+1. **Stanford HIV Drug Resistance Database (HIVDB) Genotype-Phenotype Datasets (`PI`, `NRTI`, `NNRTI`):**
+   - Official portal: <https://hivdb.stanford.edu/pages/genopheno.dataset.html>
+   - Expected local files under `data/raw/`: `PI_DataSet.txt`, `NRTI_DataSet.txt`, `NNRTI_DataSet.txt`.
+2. **Pretrained ESM-2 Weights (`esm2_t33_650M_UR50D`):**
+   - Loaded on demand via `fair-esm==2.0.0` (`torch.hub` / `esm.pretrained.esm2_t33_650M_UR50D()`).
+3. **Extracted Per-Residue Embeddings (`data/embeddings/`) and Neural Checkpoints (`outputs/`):**
+   - Generated deterministically by running `scripts/preprocessing/extract_esm2_embeddings.py`, `scripts/preprocessing/build_splits_and_audit.py`, and `scripts/training/run_exp401_trainer.py --execute-approved`.
+
+See [`data/README.md`](../data/README.md) and [`docs/reproducibility.md`](reproducibility.md) for step-by-step preparation commands.

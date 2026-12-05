@@ -1,53 +1,71 @@
-# System Architecture
+# Software Architecture & Module Map
 
-This document summarizes the modular layout of **HIV-ESM2-EnhancedResearch**.
-
-## 1. Directory Structure Overview
+## 1. Repository Layout
 
 ```text
-├── README.md                      # Study overview & verified benchmark registry
-├── LICENSE                        # MIT License
-├── CITATION.cff                   # Software citation metadata
-├── environment.yml                # Conda CPU environment specification (untested)
-├── requirements.txt               # Pip CPU requirements (untested)
-├── requirements-esm2.txt          # Optional ESM-2 / GPU workflow requirements (untested)
-│
+HIV-ESM2-Research/
+├── README.md                              # Primary entry point & summary of verified findings
+├── LICENSE                                # MIT License (Hayden Farquhar & Jyothika A P, Divya Srija)
+├── CITATION.cff                           # Machine-readable software & research metadata (v3.0.0)
+├── configs/
+│   ├── exp401_config.json                 # Canonical EXP-401 hyperparameters & split definitions
+│   └── exp402_c1_exploratory_config.json  # Exploratory Stage 6 C1 architecture config
 ├── data/
-│   ├── README.md                  # Stanford HIVDB acquisition guide
-│   └── derived/                   # Integrity manifest (preprocessing_manifest.json); cluster & TDF CSVs generated locally
-├── docs/                          # Methodology, architecture, reproducibility, limitations, data availability
-├── src/                           # Core library modules & preprocessing package
-├── scripts/                       # Preprocessing verification, biological baseline runner, ESM-2 extraction
-├── tests/                         # Unit tests (test_unified_preprocessing.py)
-└── results/                       # Historical benchmark summary tables & provenance registry
+│   ├── README.md                          # Stanford HIVDB preparation & local layout guide
+│   └── derived/
+│       └── exp401_split_verification_summary.json
+├── src/
+│   ├── __init__.py                        # Package metadata (v3.0.0)
+│   ├── preprocessing/                     # Cleaned reference HIVDB alignment & panel preprocessing
+│   ├── data/
+│   │   └── joint_dataset.py               # JointMultidrugDataset, train-only mutation freq & rarity weights
+│   ├── models/
+│   │   ├── joint_multidrug.py             # JointMultidrugModel (1.915M) & JointSharedNoDrugControl (1.260M)
+│   │   ├── matched_baselines.py           # AdaptiveFusionESM2Matched (M01), M06Max (LogReg), M07 (XGBoost)
+│   │   ├── exp402_c1_exploratory.py       # Exploratory EXP402MHAMeanMax (2.113M, single-seed pilot)
+│   │   └── *.py                           # Preserved v2.2.0 baseline wrappers
+│   ├── evaluation/
+│   │   ├── cluster_bootstrap.py           # Exact-sequence & isolate cluster bootstrap + OOF calibration
+│   │   ├── grouped_validation.py          # Sequence clustering helpers
+│   │   ├── statistical_comparison.py      # DeLong / Wilcoxon / BH utilities
+│   │   └── legacy_evaluation.py           # v2.2.0 compatibility helpers
+│   ├── interpretability/
+│   │   └── mechanism_decomposition.py     # Verified shared-backbone vs drug-conditioning decomposition
+│   └── utilities/
+│       ├── paths.py                       # Portable env-var & CLI path resolution (zero machine paths)
+│       └── trainer_core.py                # Deterministic 85/15 split, OOF SHA-256 sidecars, outer CV loop
+├── scripts/
+│   ├── preprocessing/
+│   │   ├── prepare_exp401_panels.py       # Raw HIVDB -> panel CSV/FASTA, crosswalk, & panel ESM-2 tensors
+│   │   ├── verify_preprocessing_pipeline.py
+│   │   ├── extract_esm2_embeddings.py     # Legacy v2.2.0 per-sequence ESM-2 extractor
+│   │   └── build_splits_and_audit.py      # Builds Track B (seq-disjoint) & Track A (iso-disjoint) splits
+│   ├── training/
+│   │   ├── run_exp401_trainer.py          # Trains EXP401_Joint & JointSharedNoDrugControl
+│   │   ├── run_matched_baselines.py       # Trains M01_Matched, M06Max_Matched, M07_Matched
+│   │   └── run_biological_baselines.py    # Historical v2.2.0 logistic baseline script
+│   ├── evaluation/
+│   │   └── evaluate_exp401.py             # Runs OOF validation & sequence-cluster bootstrap
+│   └── analysis/
+│       └── generate_publication_figures.py
+├── notebooks/                             # 8 executable notebooks (01_data_overview -> 08_publication_figures)
+├── results/                               # Verified summary, per-drug, calibration, stats, telemetry, & archives
+├── figures/                               # High-DPI publication plots generated from results/
+├── docs/                                  # Detailed methodology, protocol, statistics, & limitations docs
+└── tests/                                 # Unit, forward/grad, split-integrity, & repo-hygiene test suites
 ```
 
-## 2. Core Modules inside `src/`
+## 2. Design Rationale
 
-- **Preprocessing ([src/preprocessing/](../src/preprocessing/)):**
-  - [unified_preprocessing.py](../src/preprocessing/unified_preprocessing.py): Leakage-safe natural fragment reconstruction, coordinate mapping, T69 insertion parsing, dual hashing, TDF `SeqID` deduplication, and connected-component CV clustering (pure Python stdlib).
-  - [sequence_preprocessing.py](../src/preprocessing/sequence_preprocessing.py): Legacy benchmark/enhanced fixed-length sequence preprocessors used by `scripts/extract_esm2_embeddings.py`.
-- **Data, Features, & Visualization:**
-  - [src/data_processing.py](../src/data_processing.py), [src/feature_engineering.py](../src/feature_engineering.py), [src/visualization.py](../src/visualization.py).
-- **Models & Evaluation:**
-  - [src/models/](../src/models/): [legacy_models.py](../src/models/legacy_models.py) (historical logistic regression, XGBoost, SVM, random forest, and attention classifiers).
-  - [src/evaluation/](../src/evaluation/): [grouped_validation.py](../src/evaluation/grouped_validation.py), [statistical_comparison.py](../src/evaluation/statistical_comparison.py), and [legacy_evaluation.py](../src/evaluation/legacy_evaluation.py).
+- **Lazy top-level model exports (`src/models/__init__.py`):** Heavy deep-learning models load cleanly when imported while preserving all legacy `src.models` imports (`BaselineXGBoost`, `ResistanceCNN`, etc.) so `v2.2.0` scripts and tests remain intact.
+- **Portable path injection (`src/utilities/paths.py`):** Zero machine-specific paths exist anywhere in code or configs. All IO resolves relative to `REPO_ROOT` by default and accepts environment variable or CLI flag overrides.
+- **Clean separation of EXP-401 vs Historical vs Exploratory EXP-402:** Results, configs, and scripts clearly isolate historical `v2.2.0` baselines (`results/historical/`) and the incomplete `EXP-402` single-seed pilot (`results/exploratory_exp402/`) from the completed `EXP-401` results (`results/summary/`, `results/per_drug/`, `results/calibration/`, `results/statistics/`).
 
-## 3. Execution Scripts (`scripts/`)
+## 3. Module Provenance & Upstream Attribution
 
-- [scripts/verify_preprocessing_pipeline.py](../scripts/verify_preprocessing_pipeline.py): Generates `data/derived/` cluster CSVs (`cv_clusters_{pr,nrti,nnrti}.csv`), `tdf_deduplicated.csv`, and `preprocessing_manifest.json` locally from downloaded raw HIVDB files (derived CSVs are excluded from the public release pending redistribution permission).
-- [scripts/run_biological_baselines.py](../scripts/run_biological_baselines.py): Historical ungrouped 5-fold CV biological baselines (ATV, TDF, EFV) generating summary metrics and local OOF CSVs from downloaded raw HIVDB files.
-- [scripts/extract_esm2_embeddings.py](../scripts/extract_esm2_embeddings.py): Optional ESM-2 per-residue embedding extraction script for downloaded raw HIVDB files.
-
-## 4. Software Provenance & MIT Attribution
-
-All modules under [src/preprocessing/](../src/preprocessing/), [scripts/](../scripts/), [tests/](../tests/), [src/evaluation/grouped_validation.py](../src/evaluation/grouped_validation.py), and [src/evaluation/statistical_comparison.py](../src/evaluation/statistical_comparison.py) are original implementations authored by **Jyothika A P** and **Divya Srija**.
-
-For backward compatibility and baseline reproduction, the repository also retains five legacy utility modules copied or adapted from [hayden-farquhar/HIV-ESM-2](https://github.com/hayden-farquhar/HIV-ESM-2) (`v1.0.2`, MIT License, `Copyright (c) 2026 Hayden Farquhar`):
-- [src/feature_engineering.py](../src/feature_engineering.py): Copied from upstream `v1.0.2` with a defensive optional `torch` import guard.
-- [src/data_processing.py](../src/data_processing.py): Adapted from upstream `v1.0.2` with lazy `Bio.SeqIO` importing and `reconstruct_sequences_from_positions`.
-- [src/visualization.py](../src/visualization.py): Adapted from upstream `v1.0.2` with missing-prediction guards in `plot_roc_curves`.
-- [src/models/legacy_models.py](../src/models/legacy_models.py): Adapted and extended from upstream `v1.0.2` `src/models.py` (retaining `train_logistic_regression`, `train_xgboost`, `train_random_forest`, `train_svm`, `compare_models`; extending attention/training helpers and adding `MultiHeadAttentionPoolingClassifier`).
-- [src/evaluation/legacy_evaluation.py](../src/evaluation/legacy_evaluation.py): Adapted and extended from upstream `v1.0.2` `src/evaluation.py` (retaining standard metrics, `delong_test`, calibration helpers, and `compare_esm2_vs_baseline`; adding `temperature_scaling` and `cluster_similarity_cv`).
-
-Both copyright notices (`Copyright (c) 2026 Hayden Farquhar` and `Copyright (c) 2026 Jyothika A P, Divya Srija`) are preserved in [LICENSE](../LICENSE).
+| Module / Directory | Provenance | Primary Scope |
+| --- | --- | --- |
+| `src/data_processing.py`, `src/visualization.py`, `src/models/legacy_models.py`, `src/evaluation/legacy_evaluation.py` | Adapted from upstream `hayden-farquhar/HIV-ESM-2` (`v1.0.2`, MIT License) with local defensive guards (`2026 Jyothika A P, Divya Srija`) | Legacy `v2.2.0` compatibility & plotting helpers |
+| `src/preprocessing/unified_preprocessing.py`, `src/preprocessing/sequence_preprocessing.py`, `src/evaluation/{grouped_validation,statistical_comparison}.py` | Original project work (`Jyothika A P, Divya Srija`) | Sequence reconstruction, quasispecies/deletion/insertion mapping, connected components |
+| `src/data/joint_dataset.py`, `src/models/{joint_multidrug,matched_baselines}.py`, `src/evaluation/cluster_bootstrap.py`, `src/interpretability/mechanism_decomposition.py`, `src/utilities/{paths,trainer_core}.py` | Original EXP-401 implementation (`Jyothika A P, Divya Srija`) | Joint multi-drug training, matched baselines, sequence-cluster bootstrap, calibration, ablation |
+| `src/models/exp402_c1_exploratory.py` | Original exploratory work (`Jyothika A P, Divya Srija`) | Single-seed Stage 6 `C1` pilot architecture (blocked prior to multi-seed confirmation) |

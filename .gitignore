@@ -4,10 +4,11 @@
 # environment artifacts, secrets, and caches.
 # ==============================================================================
 
-# Data exclusions (raw Stanford HIVDB files, derived isolate CSVs, and OOF predictions)
+# Data exclusions (raw Stanford HIVDB files, derived isolate CSVs, local splits, and OOF predictions)
 data/raw/
 data/processed/
 data/embeddings/
+data/splits/
 data/derived/*.csv
 data/*.txt
 data/*.csv
@@ -16,6 +17,7 @@ data/*.fasta
 data/*.fa
 data/*.gz
 !data/README.md
+outputs/
 results/biological_baseline/*_oof_predictions.csv
 
 # Protein sequences and raw formats

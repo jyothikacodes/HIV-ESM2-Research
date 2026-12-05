@@ -1,0 +1,5 @@
+track,family,m_hypotheses,resampling_unit,n_clusters,n_bootstraps,attempts,degenerate_draws,min_observable_p,candidate_model,comparator_model,drug,candidate_auc,comparator_auc,delta_auc,ci_95_lower,ci_95_upper,p_boot_plus1,holm_adjusted_p,holm_significant_005
+track_b,stage6_pilot_low_sample4,4,sequence_hash_md5,4017,10000,10000,0,0.00019998,EXP402_MHA_MeanMax_seed42,EXP401_Joint_seed42,RPV,0.8664,0.84337,0.02303,-0.00242,0.04691,0.078192,0.312769,False
+track_b,stage6_pilot_low_sample4,4,sequence_hash_md5,4017,10000,10000,0,0.00019998,EXP402_MHA_MeanMax_seed42,EXP401_Joint_seed42,ETR,0.91715,0.90699,0.01015,-0.00191,0.02252,0.10339,0.312769,False
+track_b,stage6_pilot_low_sample4,4,sequence_hash_md5,4017,10000,10000,0,0.00019998,EXP402_MHA_MeanMax_seed42,EXP401_Joint_seed42,TDF,0.94124,0.92929,0.01194,-0.00384,0.02698,0.134387,0.312769,False
+track_b,stage6_pilot_low_sample4,4,sequence_hash_md5,4017,10000,10000,0,0.00019998,EXP402_MHA_MeanMax_seed42,EXP401_Joint_seed42,DDI,0.90267,0.89461,0.00807,-0.00693,0.02367,0.30177,0.312769,False
