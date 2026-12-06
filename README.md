@@ -24,7 +24,7 @@ Standard Stanford HIV Drug Resistance Database (HIVDB) assay panels are sparse: 
 6. **Probability Calibration & Continuous Readout:** Reports Brier score, raw 10-bin ECE, leak-free OOF Platt recalibration, OOF Youden thresholds, and $\log_{10}(\text{FC})$ regression accuracy.
 
 > [!NOTE]
-> Earlier historical `v2.2.0` single-seed results (`0.9466` logistic vs. `0.9430` pooled ESM-2) are preserved cleanly in [`results/historical/`](results/historical/), and deprecated exploratory Phase 5.1/5.3 runs are excluded. Do not compare EXP-401 numerics directly to Hayden Farquhar's reported `0.968` ROC-AUC ([`HIV-ESM-2`](https://github.com/hayden-farquhar/HIV-ESM-2)): datasets, splits, and preprocessing protocols differ.
+> Earlier historical `v2.2.0` single-seed results (`0.9466` mutation baseline vs. `0.9411` unweighted 18-drug arithmetic mean pooled ESM-2 across rows `2–19`, with `0.9430` preserved in the historical summary `MEAN` row of `esm2_vs_baseline.csv` without paired OOF arrays) are archived in [`results/historical/`](results/historical/) for provenance only and are **not** EXP-401 results; deprecated exploratory Phase 5.1/5.3 runs are excluded. Do not compare EXP-401 numerics directly to Hayden Farquhar's reported `0.968` ROC-AUC ([`HIV-ESM-2`](https://github.com/hayden-farquhar/HIV-ESM-2)): datasets, splits, and preprocessing protocols differ.
 
 ---
 

@@ -1,3 +1,4 @@
 # Optional dependency only needed when extracting fresh 650M ESM-2 embeddings
-# from Stanford HIVDB FASTA sequences (scripts/preprocessing/extract_esm2_embeddings.py).
+# from Stanford HIVDB FASTA sequences (scripts/preprocessing/prepare_exp401_panels.py
+# --extract-panel-embeddings; legacy v2.2.0 scripts/preprocessing/extract_esm2_embeddings.py).
 fair-esm==2.0.0

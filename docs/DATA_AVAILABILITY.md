@@ -17,6 +17,6 @@ Due to third-party redistribution terms and artifact size (~`16–20 GB` uncompr
 2. **Pretrained ESM-2 Weights (`esm2_t33_650M_UR50D`):**
    - Loaded on demand via `fair-esm==2.0.0` (`torch.hub` / `esm.pretrained.esm2_t33_650M_UR50D()`).
 3. **Extracted Per-Residue Embeddings (`data/embeddings/`) and Neural Checkpoints (`outputs/`):**
-   - Generated deterministically by running `scripts/preprocessing/extract_esm2_embeddings.py`, `scripts/preprocessing/build_splits_and_audit.py`, and `scripts/training/run_exp401_trainer.py --execute-approved`.
+   - Generated deterministically by running `scripts/preprocessing/prepare_exp401_panels.py --prepare-panels --extract-panel-embeddings`, `scripts/preprocessing/build_splits_and_audit.py`, and `scripts/training/run_exp401_trainer.py --execute-approved` (`scripts/preprocessing/extract_esm2_embeddings.py` is preserved separately for legacy `v2.2.0` per-sequence caching).
 
 See [`data/README.md`](../data/README.md) and [`docs/reproducibility.md`](reproducibility.md) for step-by-step preparation commands.

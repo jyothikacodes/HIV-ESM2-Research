@@ -21,7 +21,7 @@ EXP-401 establishes mechanistic separation strictly through **controlled archite
 ## 4. Non-Comparability With External Benchmarks
 
 - **Hayden Farquhar (2025) [`HIV-ESM-2`](https://github.com/hayden-farquhar/HIV-ESM-2):** Farquhar reports `0.968` ROC-AUC on a different HIVDB preparation, missingness pattern, and fold protocol. Because datasets, splits, and preprocessing differ, **no direct numerical superiority or equivalence claim** can be made against `0.968`.
-- **Contaminated Phase 5.1 / 5.3 runs & pre-EXP-401 `v2.2.0` baselines:** Earlier exploratory Phase 5.1/5.3 artifacts (`9` drugs only / random per-drug sample splits) contained cross-isolate/sequence leakage and are excluded entirely. Historical `v2.2.0` single-seed baselines (`0.9466` logistic vs `0.9411` raw pooled ESM-2) remain isolated in [`results/historical/`](../results/historical/) for archival reference only.
+- **Contaminated Phase 5.1 / 5.3 runs & pre-EXP-401 `v2.2.0` baselines:** Earlier exploratory Phase 5.1/5.3 artifacts (`9` drugs only / random per-drug sample splits) contained cross-isolate/sequence leakage and are excluded entirely. Historical `v2.2.0` single-seed baselines (`0.9466` unweighted 18-drug mutation baseline vs. `0.9411` unweighted 18-drug arithmetic mean of per-drug `esm2_auc` rows `2–19` in [`esm2_vs_baseline.csv`](../results/historical/esm2_vs_baseline.csv), whereas preserved summary row `20` `MEAN` records `0.9430` without paired OOF arrays) remain isolated in [`results/historical/`](../results/historical/) strictly for archival reference and are **not** EXP-401 results.
 
 ## 5. Exploratory EXP-402 Status
 
