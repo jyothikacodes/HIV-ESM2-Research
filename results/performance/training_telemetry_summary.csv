@@ -1,0 +1,7 @@
+model,track,trainable_params_per_model,total_checkpoints,mean_best_epoch,mean_epochs_run,mean_duration_s,total_gpu_minutes,max_peak_vram_mb
+EXP401_Joint,track_b,1915011,15,24.73,28.13,209.57,52.39,621.91
+EXP401_Joint,track_a,1915011,25,21.76,27.36,246.93,102.89,620.78
+JointSharedNoDrugControl,track_b,1260068,15,26.07,28.87,186.72,46.68,580.42
+JointSharedNoDrugControl,track_a,1260068,25,25.28,28.84,233.26,97.19,580.42
+M01_Matched,track_b,1558788,270,9.1,16.98,27.91,125.61,
+M01_Matched,track_a,1558788,450,9.1,16.94,33.17,248.75,

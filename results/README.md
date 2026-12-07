@@ -1,30 +1,15 @@
-# Results Classification and Provenance Registry
+# Verified Results Directory
 
-This registry organizes preserved empirical outputs by evaluation protocol and provenance status. Metrics from distinct evaluation protocols are kept strictly separated.
+All CSV/JSON files in this directory are verified copies or direct deterministic aggregations derived from the independently audited **EXP-401** experiment (`FINAL_INDEPENDENT_AUDIT`), cleanly separated from archived `v2.2.0` baselines and the incomplete **EXP-402** pilot.
 
----
+## Directory Contents
 
-## 1. Historical Benchmark Results (Category A)
-
-These files preserve retrospective evaluations on Stanford HIVDB phenotypic data generated **prior** to `src/preprocessing/unified_preprocessing.py` (using ungrouped stratified CV rather than locally generated `data/derived/tdf_deduplicated.csv` or `data/derived/cv_clusters_*.csv`, which are omitted from the public release pending redistribution permission).
-
-### 1.1 18-Drug Comparative Benchmarks
-- [baseline_results.csv](baseline_results.csv): Historical 18-drug binary mutation XGBoost baseline ($N=302$ to $2,050$ per drug, 5-fold stratified CV; unweighted 18-drug mean ROC-AUC = **0.9466** [`0.946556`]).
-- [esm2_vs_baseline.csv](esm2_vs_baseline.csv): Historical 18-drug paired comparison table of ESM-2 mean-pooled representations vs. mutation baseline:
-  - **Descriptive ESM-2 18-drug mean ROC-AUC:** **0.9411** (`0.941056`, unweighted arithmetic mean across the 18 per-drug `esm2_auc` rows).
-  - **Audit note on the historical `MEAN` row:** Summary figures in the preserved `MEAN` row (`0.9430`, `z = -0.601, p = 0.461`) and per-drug `p_value` column lack auditable paired OOF arrays and exhibit mathematical inconsistency ($2\Phi(-0.601) \approx 0.548 \neq 0.461$); they are preserved untouched in the CSV as historical records and excluded from verified claims (see [LIMITATIONS.md](../docs/LIMITATIONS.md)).
-
-### 1.2 Historical Ungrouped 5-Fold Biological Baselines (`biological_baseline/`)
-- [biological_baseline/biological_baseline_summary.csv](biological_baseline/biological_baseline_summary.csv) (per-isolate OOF files `atv_oof_predictions.csv`, `tdf_oof_predictions.csv`, and `efv_oof_predictions.csv` can be regenerated locally from downloaded HIVDB files via [run_biological_baselines.py](../scripts/run_biological_baselines.py) and are excluded from public redistribution pending source data review):
-  - **ATV** ($N=1,505$, cutoff 3.0x): LR OOF ROC-AUC = **0.9851**, GB = 0.9826.
-  - **TDF** ($N=1,548$, cutoff 1.5x): LR OOF ROC-AUC = **0.9200**, GB = 0.9159.
-  - **EFV** ($N=2,168$, cutoff 3.0x): LR OOF ROC-AUC = **0.9837**, GB = 0.9794.
-  - **Evaluation Qualification:** Generated with ungrouped `StratifiedKFold` ([run_biological_baselines.py](../scripts/run_biological_baselines.py)). Auditing the locally generated OOF files against locally generated `data/derived/cv_clusters_*.csv` (both omitted from the public release pending source data permission) identified cross-fold overlap across `15` PR `cv_cluster_id` components (`36` OOF records) in ATV, `28` NRTI `cv_cluster_id` components (`61` OOF records) in TDF, and `41` NNRTI `cv_cluster_id` components (`116` OOF records) in EFV. In TDF (`23` duplicate `SeqID` rows overall), `19` duplicate `SeqID`s cross folds and correspond to `19` distinct split clusters, while the remaining `9` split clusters involve distinct `SeqID`s sharing identical sequences; they are therefore reported strictly as ungrouped historical baselines.
-
----
-
-## 2. Excluded Exploratory & Diagnostic Artifacts
-
-Post-hoc exploratory outputs (`results/exploratory/`), downsampled software smoke-test fixtures ($N=50$, $N=100$, $N=250$), and large raw channel/token blobs (`results/explainability_combined_scores.csv`, `results/topk_residues_per_sequence.csv`, `results.zip`) are excluded from the focused public release.
-
-Exploratory/unverified metrics documented as excluded in [LIMITATIONS.md](../docs/LIMITATIONS.md) are omitted from headline benchmark claims.
+| Directory | Contents | Scope |
+| --- | --- | --- |
+| [`summary/`](summary/) | [`EVALUATION_SUMMARY.csv`](summary/EVALUATION_SUMMARY.csv), [`ENSEMBLE_METRICS.csv`](summary/ENSEMBLE_METRICS.csv), [`SEED_LEVEL_METRICS.csv`](summary/SEED_LEVEL_METRICS.csv) | **EXP-401 Primary:** All 18-drug macro metrics, class metrics (`PI`, `NRTI`, `NNRTI`), `Difficult-5`, `Low-Sample-4`, 5-seed means/SDs, and 5-seed ensembles across Track B & Track A |
+| [`per_drug/`](per_drug/) | [`PER_DRUG_METRICS.csv`](per_drug/PER_DRUG_METRICS.csv) (`900` metric rows) | **EXP-401 Primary:** Full per-drug discrimination, PR-AUC, calibration, and continuous $\log_{10}(\text{FC})$ metrics for all models and regimes |
+| [`calibration/`](calibration/) | [`CALIBRATION_SUMMARY.csv`](calibration/CALIBRATION_SUMMARY.csv), [`reliability_bins_track_b.csv`](calibration/reliability_bins_track_b.csv), [`reliability_bins_track_a.csv`](calibration/reliability_bins_track_a.csv) | **EXP-401 Primary:** Brier scores, raw 10-bin ECE, OOF Platt-recalibrated ECE/Brier, and 10-bin ensemble reliability bin tables ($N=28{,}164$) |
+| [`statistics/`](statistics/) | [`PAIRED_COMPARISONS.csv`](statistics/PAIRED_COMPARISONS.csv), [`PAIRED_ISOLATE_SENSITIVITY.csv`](statistics/PAIRED_ISOLATE_SENSITIVITY.csv), [`PAIRED_LOW_SAMPLE_COMPARISONS.csv`](statistics/PAIRED_LOW_SAMPLE_COMPARISONS.csv), [`PAIRED_PER_DRUG_COMPARISONS.csv`](statistics/PAIRED_PER_DRUG_COMPARISONS.csv), [`PAIRED_FAMILY_MANIFEST.csv`](statistics/PAIRED_FAMILY_MANIFEST.csv) | **EXP-401 Primary:** $B=10{,}000$ exact-sequence-cluster ($K=4{,}017$) & isolate-cluster ($K=4{,}373$) paired bootstrap contrasts with Holm–Bonferroni correction |
+| [`performance/`](performance/) | [`PER_FOLD_METRICS.csv`](performance/PER_FOLD_METRICS.csv), [`training_telemetry_summary.csv`](performance/training_telemetry_summary.csv) | **EXP-401 Primary:** Fold-level macro/drug AUROCs and H100 MIG wall-time, checkpoint, & peak-VRAM telemetry |
+| [`historical/`](historical/) | [`baseline_results.csv`](historical/baseline_results.csv), [`esm2_vs_baseline.csv`](historical/esm2_vs_baseline.csv), `biological_baseline/` | **Archived `v2.2.0` (Not EXP-401):** Pre-EXP-401 single-seed mutation baseline vs pooled ESM-2 (`0.9466` vs `0.9411` unweighted 18-drug arithmetic mean across per-drug rows; preserved `MEAN` row `20` records `0.9430` without paired OOFs) — audit provenance only |
+| [`exploratory_exp402/`](exploratory_exp402/) | [`stage6_pilot_summary.json`](exploratory_exp402/stage6_pilot_summary.json), [`PER_DRUG_PILOT_COMPARISON.csv`](exploratory_exp402/PER_DRUG_PILOT_COMPARISON.csv), [`PAIRED_MACRO_BOOTSTRAP.csv`](exploratory_exp402/PAIRED_MACRO_BOOTSTRAP.csv), [`PAIRED_LOW_SAMPLE4_BOOTSTRAP.csv`](exploratory_exp402/PAIRED_LOW_SAMPLE4_BOOTSTRAP.csv), [`PER_FOLD_PILOT_METRICS.csv`](exploratory_exp402/PER_FOLD_PILOT_METRICS.csv) | **Exploratory Only:** Stage 6 `C1` (`EXP402_MHA_MeanMax`) `seed=42` Track B pilot; Stage 7 multi-seed run was blocked by host NVML GPU failure |

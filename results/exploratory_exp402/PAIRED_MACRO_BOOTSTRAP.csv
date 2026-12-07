@@ -1,0 +1,2 @@
+track,family,m_hypotheses,resampling_unit,n_clusters,n_bootstraps,attempts,degenerate_draws,min_observable_p,candidate_model,comparator_model,drug,candidate_macro_auc,comparator_macro_auc,delta_macro_auc,ci_95_lower,ci_95_upper,p_boot_plus1,holm_adjusted_p,holm_significant_005
+track_b,stage6_pilot_macro,1,sequence_hash_md5,4017,10000,10000,0,0.00019998,EXP402_MHA_MeanMax_seed42,EXP401_Joint_seed42,ALL_18_MACRO,0.9586,0.95521,0.00339,0.00095,0.00581,0.006799,0.006799,True

@@ -1,50 +1,59 @@
-# Scientific Methodology
+# Methodology: EXP-401 Joint Multi-Drug Architecture
 
-This document describes the comparative modeling approaches, evaluation track definitions, and unified sequence preprocessing architecture in **HIV-ESM2-EnhancedResearch**.
+## 1. Scientific Rationale
 
----
+HIV-1 drug resistance exhibits strong cross-resistance structure within and across antiretroviral classes:
 
-## 1. Problem Formulation & Datasets
+- **Protease Inhibitors (`PI`, 99 aa Protease):** `ATV`, `DRV`, `FPV`, `IDV`, `LPV`, `NFV`, `SQV`, `TPV` (8 drugs) share protease active-site and compensatory mutation pathways.
+- **Nucleoside Reverse Transcriptase Inhibitors (`NRTI`, 240 aa RT):** `3TC`, `ABC`, `AZT`, `D4T`, `DDI`, `TDF` (6 drugs) share TAMs, `M184V`, `K65R`, and `Q151M` resistance signatures.
+- **Non-Nucleoside Reverse Transcriptase Inhibitors (`NNRTI`, 240 aa RT):** `EFV`, `ETR`, `NVP`, `RPV` (4 drugs) share NNRTI-binding-pocket mutations (`K103N`, `Y181C`, `G190A`, `E138K`).
 
-The task is predicting HIV-1 phenotypic drug susceptibility (fold-change $\text{IC}_{50,\text{mutant}} / \text{IC}_{50,\text{wt}}$) from Protease (PR, codons 1–99) and Reverse Transcriptase (RT, codons 1–240) genotypes across 18 antiretrovirals (8 PIs, 6 NRTIs, 4 NNRTIs) from the Stanford HIV Drug Resistance Database (HIVDB). Phenotypic resistance labels discretize continuous fold-change values using drug susceptibility cutoffs (historically 3.0x/2.5x across the 18-drug panel, and clinical breakpoints such as 1.5x for Tenofovir [TDF] in biological baseline scripts).
+Training 18 independent per-drug models (`M01_Matched`) forces scarce drugs such as **RPV** ($n=302$, $116$ resistant), **ETR** ($n=914$, $265$ resistant), **TDF** ($n=1{,}416$, $159$ resistant), and **DDI** ($n=1{,}696$, $150$ resistant) to learn sequence-resistance representations nearly from scratch. **EXP-401** solves this by combining a single shared PR/RT protein encoder with hierarchical class/drug query conditioning and rarity-aware residue cross-attention (`JointMultidrugModel`, **`1,915,011` trainable parameters**).
 
----
+## 2. Protein Sequence Representations (ESM-2)
 
-## 2. Comparative Modeling Methodologies (Historical Benchmarks)
+For each Stanford HIVDB sequence $x_i$ of protein $g_i \in \{\text{PR } (99\text{ aa}), \text{RT } (240\text{ aa})\}$, we extract frozen per-residue embeddings $\mathbf{E}_i \in \mathbb{R}^{L \times 1280}$ from `esm2_t33_650M_UR50D` alongside the wild-type subtype B consensus reference embedding $\mathbf{E}_{\text{ref}}^{(g_i)} \in \mathbb{R}^{L \times 1280}$ and residue-level difference representation:
 
-### 2.1 Sparse Binary Mutation Baseline (XGBoost / Linear Models)
-- Each position column `P1..Pn` is encoded into binary mutation indicators relative to the HXB2 consensus reference (excluding wildtype `-`, `.`, `~`, `#`).
-- In the 18-drug historical comparison ([results/baseline_results.csv](../results/baseline_results.csv)), XGBoost on explicit mutation indicators achieved a descriptive mean ROC-AUC of **0.9466** ($N=302$ to $2,050$).
-- In [scripts/run_biological_baselines.py](../scripts/run_biological_baselines.py), fold-specific mutation vocabularies are built inside each training split (`LogisticRegression`, `GradientBoostingClassifier`, `Ridge`, `GradientBoostingRegressor`) for ATV, TDF, and EFV.
+$$\Delta \mathbf{E}_i = \mathbf{E}_i - \mathbf{E}_{\text{ref}}^{(g_i)}$$
 
-### 2.2 ESM-2 Mean-Pooled Representations
-- Reconstructed protein sequences are passed through Meta AI's `esm2_t33_650M_UR50D` (Layer 33, 1,280-dimensional residue embeddings) and mean-pooled across sequence length into fixed 1,280-D representations.
-- In [results/esm2_vs_baseline.csv](../results/esm2_vs_baseline.csv), ESM-2 mean-pooled probes achieved a descriptive unweighted 18-drug mean ROC-AUC of **0.9411**.
+Because PI sequences have length $L=99$ and RT sequences have length $L=240$, all PI tensors are padded to $L_{\max}=240$ with explicit boolean `residue_mask` so padding positions are excluded from self-attention keys, mean pooling, and cross-attention softmax normalization.
 
-### 2.3 Evaluation Track Definitions (Track A vs. Track B)
-- **Track A (Standard Stratified CV):** Retrospective 5-fold `StratifiedKFold` over isolate rows without sequence clustering. All saved historical Category A benchmarks (`baseline_results.csv`, `esm2_vs_baseline.csv`, `biological_baseline/`) fall under Track A ungrouped splits.
-- **Track B (Sequence-Cluster-Disjoint CV):** Grouped cross-validation assigning entire `cv_cluster_id` components from locally generated `data/derived/cv_clusters_*.csv` (via `StratifiedGroupKFold` or `GroupedValidationSplitter` in [src/evaluation/grouped_validation.py](../src/evaluation/grouped_validation.py)) to single folds so identical biological profiles and ESM-2 input sequences never cross train/test boundaries.
+## 3. Rare-Mutation-Aware Feature Modulation
 
----
+Within each outer CV fold strictly using **training-split sequences only** (avoiding validation/test frequency leakage), empirical non-reference residue frequencies $f(p, a)$ are computed at every position $p$ and standard amino acid $a$:
 
-## 3. Unified Preprocessing & Sequence-Clustering Architecture
+$$r_{i,p} = \begin{cases} \dfrac{1}{f(p, x_{i,p}) + \epsilon}, & x_{i,p} \neq x^{\text{ref}}_p \text{ and } x_{i,p} \in \mathcal{A} \\ 1.0, & \text{otherwise} \end{cases}$$
 
-Implemented in [src/preprocessing/unified_preprocessing.py](../src/preprocessing/unified_preprocessing.py), writing local derived CSV outputs and [preprocessing_manifest.json](../data/derived/preprocessing_manifest.json) to `data/derived/` (isolate-level CSVs are generated locally and excluded from the public release pending redistribution permission):
+with $\epsilon = 10^{-6}$ and non-reference mutation indicator $m_{i,p} \in \{0, 1\}$.
 
-### 3.1 Natural Fragment Reconstruction & Coordinate Mapping
-1. **Terminal Trimming:** Leading and trailing `.` (unsequenced primer regions) define `[start_pos, end_pos]` within canonical lengths (`PR=99`, `RT=240`) without synthetic wildtype imputation.
-2. **Deletions (`~`) & Internal Unsequenced (`.`):** Both are excluded from `esm2_sequence` (`seq_idx=None, token_idx=None`). Cumulative omitted positions `omitted_P` before reference position `P` shift downstream indices.
-3. **Codon-69 Insertions:** `parse_t69_insertion` cross-validates `P69` (`#` marker) against `CompMutList` (`T69<Sub>_<Ins>`), inserting peptide residues immediately after codon 69 and shifting downstream `i_P`.
-4. **Mixtures:** Multi-letter alphabetic mixtures (`len > 1` and `isalpha()`) map to `'X'` (1 token) in `esm2_sequence`, while alphabetically sorted unique alleles are preserved in `mixture_alleles`. (Known backward-compatible behavior on non-alphabetic tokens such as `Q*` is documented in [LIMITATIONS.md](LIMITATIONS.md).)
-5. **Exact Tensor Mapping:** For every observed codon `P`, `seq_idx = (P - start_pos) - omitted_P + i_P` and `token_idx = seq_idx + 1` (accounting for ESM-2 BOS at token 0 and EOS at token $L+1$), verified by four mapping invariants in `validate_isolate_mapping`.
+## 4. `JointMultidrugModel` (`src/models/joint_multidrug.py`)
 
-### 3.2 Dual Hashing, TDF Deduplication, and Label-Free Clustering
-- **Dual Hashing:** `biological_profile_hash` hashes `(gene, start_pos, end_pos, canonical_calls, insertion)` without collapsing mixtures to `'X'`; `esm2_input_seq_hash` hashes `esm2_sequence`.
-- **TDF Deduplication (`deduplicate_tdf_records`):** Retains finite numeric `TDF` rows, groups by `SeqID`, verifies 100% identical `TDF` fold-change and binary label (`>= 1.5`), raises `ValueError` on conflict, and collapses duplicate rows (`1,548` $\rightarrow$ `1,525` unique `SeqID`s when generating `data/derived/tdf_deduplicated.csv` locally from `NRTI_DataSet.txt`; `tdf_deduplicated.csv` is omitted from public redistribution pending source data review).
-- **Transitive Connected-Component Clustering (`compute_connected_components`):** Uses Disjoint-Set Union over `(biological_profile_hash, esm2_input_seq_hash)` nodes—strictly **label-free**—to generate `cv_cluster_id` assignments locally (`data/derived/cv_clusters_{pr,nrti,nnrti}.csv`, omitted from the public release pending redistribution permission).
+| Stage | Component | Mathematical / Tensor Operation | Dimension |
+| --- | --- | --- | --- |
+| **Input Projections** | `SharedSequenceEncoder` | $W_{\text{pat}}\mathbf{E} + W_{\text{diff}}\Delta\mathbf{E} + W_{\text{mut}}m + \mathbf{e}_{\text{gene}} + \mathbf{PE}_{\text{sin}}$ | $B \times L \times 256$ |
+| **Contextualization** | Masked Self-Attention + Post-LN FFN | 4-head MHA with `key_padding_mask=~residue_mask` + GELU FFN | $B \times L \times 256$ |
+| **Global Pooling** | Masked Mean Pool | $\mathbf{h}_{\text{global}} = \frac{\sum_p \mathbf{h}_p \cdot \text{mask}_p}{\sum_p \text{mask}_p}$ | $B \times 256$ |
+| **Hierarchical Query** | Class + Drug Embeddings | $\mathbf{q}_d = \mathbf{e}_{\text{drug}}(d) + \mathbf{e}_{\text{class}}(c(d))$ ($d=0\dots 17$) | $B \times 18 \times 256$ |
+| **Rarity Cross-Attn** | Drug-Conditioned Residue Attention | $a_{d,p} = \text{softmax}_p\!\left(\frac{\mathbf{q}_d^\top \mathbf{k}_p}{\sqrt{256}} + \gamma \log(\text{clip}(r_p, 1, 50)) m_p + \text{mask}_p\right)$ | $B \times 18 \times 256$ |
+| **Adaptive Gate** | Query-Context Fusion | $\mathbf{g}_d = \sigma(\text{MLP}([\mathbf{z}_d, \mathbf{h}_{\text{global}}, \mathbf{q}_d]))$, $\mathbf{u}_d = \mathbf{g}_d \odot \mathbf{z}_d + (1-\mathbf{g}_d)\odot\mathbf{h}_{\text{global}}$ | $B \times 18 \times 256$ |
+| **Multitask Readout** | Binary + Continuous Heads | $\text{trunk}([\mathbf{u}_d, \mathbf{q}_d]) \to (\hat{y}^{\text{logit}}_d, \hat{y}^{\log_{10}\text{FC}}_d)$ | $B \times 18$ |
 
----
+## 5. Masked Multi-Task Objective & Training Protocol
 
-## 4. Excluded Exploratory Subsystems
+Each panel only carries fold-change (FC) measurements for drugs tested on that panel (`28,164` finite labels out of $5{,}846 \times 18 = 105{,}228$ slots; sparsity $= 73.23\%$). The masked multi-task loss (`masked_multitask_loss`) averages uniformly across **observed tasks per batch** while guaranteeing **exact zero gradients on unobserved entries**:
 
-Exploratory post-hoc diagnostics (attention pooling, dual SHAP, integrated gradients, counterfactual perturbation, calibration, ternary classification, and pseudo-temporal `SeqID` ordering) are excluded from the focused public release and are not part of the validated benchmark claims.
+$$\mathcal{L} = \frac{1}{|D_{\text{active}}|}\sum_{d \in D_{\text{active}}} \text{BCEWithLogits}_d + 0.5 \cdot \frac{1}{|D_{\text{active}}|}\sum_{d \in D_{\text{active}}} \text{SmoothL1}_{\beta=0.5}\!\left(\hat{y}^{\log_{10}\text{FC}}_d, \log_{10}(\max(\text{FC}_d, 0.01))\right)$$
+
+Binary resistance ground truth follows the Stanford HIVDB threshold $\text{FC} \ge 3.0$.
+
+## 6. Mechanistic Ablation: Separating Shared Backbone from Drug Conditioning
+
+To avoid over-attributing gains to individual components, EXP-401 compares three matched architectures under identical unified splits:
+
+1. **`M01_Matched` (`1,558,788` params/drug × 18 = `28.06M` total):** Separate per-drug `AdaptiveFusionESM2Matched` models.
+2. **`JointSharedNoDrugControl` (`1,260,068` params):** Uses the **exact same** `SharedSequenceEncoder` and masked global pooling across all 5,846 panels, followed by a shared trunk and 18 linear readout heads — with **no drug embeddings, no class embeddings, and no rarity-modulated drug cross-attention**.
+3. **`EXP401_Joint` (`1,915,011` params):** Adds class+drug queries and rarity cross-attention on top of `SharedSequenceEncoder`.
+
+Empirical Track B 5-Seed Mean decomposition shows both mechanisms contribute significantly:
+- Shared-backbone representation learning contributes **`+0.00363` AUROC** (`0.94798 - 0.94435`) and explains almost all of the **RPV** gain (`+0.03912` shared-backbone effect vs `-0.00130` drug-conditioning effect).
+- Drug-conditioning + rarity cross-attention adds a further **`+0.00521` AUROC** ($95\%$ CI $[+0.00311, +0.00745]$, $p_{\text{Holm}} = 0.0008$), cuts multi-seed variance by **~34% SD** (`0.00245` vs `0.00371`), and drives statistically significant gains on **DDI** (`+0.04304`, $p_{\text{Holm}}=0.0036$) and **AZT** (`+0.00718`, $p_{\text{Holm}}=0.0036$).

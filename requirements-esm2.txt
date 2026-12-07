@@ -1,27 +1,4 @@
-# ==============================================================================
-# HIV-ESM2-EnhancedResearch — Tier 3: Optional ESM-2 Embedding / GPU Workflow
-# ==============================================================================
-# Install mandatory CPU dependencies (requirements.txt) and hardware-appropriate
-# PyTorch FIRST, then install this file.
-#
-#   CPU-only PyTorch example:
-#     pip install "torch>=2.0,<3.0" --index-url https://download.pytorch.org/whl/cpu
-#
-#   CUDA-enabled PyTorch example (choose the index matching your local CUDA driver;
-#   do NOT configure CUDA 11.8 with PyTorch >=2.5 / 2.12.0):
-#     pip install "torch>=2.0,<3.0" --index-url https://download.pytorch.org/whl/cu126
-#     # Or for legacy CUDA 11.8 systems, pin a CUDA-11.8-compatible PyTorch <=2.4.x:
-#     # pip install "torch>=2.0,<2.5" --index-url https://download.pytorch.org/whl/cu118
-#
-#   Then install the ESM-2 wrapper:
-#     pip install -r requirements-esm2.txt
-#
-# UNVERIFIED COMPATIBILITY WARNING:
-#   - Neither torch nor fair-esm==2.0.0 has been install-tested in this repo.
-#   - fair-esm==2.0.0 is an archived 2022 release; if runtime issues occur under
-#     NumPy 2.x, pin "numpy>=1.26,<2.0" in your ESM-2 environment.
-#   - Required only by scripts/extract_esm2_embeddings.py and PyTorch attention
-#     training in src/models/legacy_models.py.
-# ==============================================================================
-
+# Optional dependency only needed when extracting fresh 650M ESM-2 embeddings
+# from Stanford HIVDB FASTA sequences (scripts/preprocessing/prepare_exp401_panels.py
+# --extract-panel-embeddings; legacy v2.2.0 scripts/preprocessing/extract_esm2_embeddings.py).
 fair-esm==2.0.0

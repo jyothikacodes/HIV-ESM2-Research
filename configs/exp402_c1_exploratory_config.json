@@ -1,0 +1,32 @@
+{
+  "experiment_name": "EXP-402_C1_EXPLORATORY_MHA_MEANMAX",
+  "status": "EXPLORATORY_ONE_SEED_TRACK_B_PILOT_ONLY_FIVE_SEED_BLOCKED_BY_HOST_NVML",
+  "candidate_id": "C1",
+  "model_key": "EXP402_MHA_MeanMax",
+  "parameter_count": 2112646,
+  "exp401_joint_parameter_count": 1915011,
+  "model": {
+    "d_in": 1280,
+    "d_model": 256,
+    "n_heads": 4,
+    "n_cross_heads": 4,
+    "d_ff": 512,
+    "max_seq_len": 240,
+    "num_drugs": 18,
+    "num_classes": 3,
+    "num_genes": 2,
+    "dropout": 0.15,
+    "gamma_init": [0.0, 0.25, 0.5, 1.0]
+  },
+  "training": {
+    "precision": "float32",
+    "optimizer": "AdamW",
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "grad_clip_max_norm": 1.0,
+    "batch_size": 64,
+    "max_epochs": 30,
+    "early_stopping_patience": 8,
+    "loss_continuous_weight": 0.5
+  }
+}

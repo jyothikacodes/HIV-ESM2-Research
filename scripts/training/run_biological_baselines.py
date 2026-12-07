@@ -24,12 +24,12 @@ from sklearn.metrics import (
 from scipy import stats
 from sklearn.model_selection import StratifiedKFold, KFold
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 
 from src.data_processing import HXB2_PROTEASE, HXB2_RT
 
-OUT_DIR = REPO_ROOT / "results" / "biological_baseline"
+OUT_DIR = REPO_ROOT / "results" / "historical" / "biological_baseline"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 DRUG_CONFIGS = [

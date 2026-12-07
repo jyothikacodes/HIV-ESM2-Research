@@ -1,11 +1,13 @@
 """
 Models for HIV-1 drug resistance prediction.
 
-Maintains complete backward compatibility with legacy classifiers while
-providing multi-task architectures, continuous regressors, and biologically guided attention.
+Preserves backward compatibility with legacy classifiers while exposing
+EXP-401 joint multi-drug architectures (`JointMultidrugModel`,
+`JointSharedNoDrugControl`) and exploratory `EXP402MHAMeanMax`.
 """
 
-# Re-export legacy model functions and classes for backward compatibility
+import importlib
+
 from .legacy_models import (
     AttentionWeightedClassifier,
     EmbeddingDataset,
@@ -23,7 +25,6 @@ from .legacy_models import (
 )
 
 __all__ = [
-    # Legacy symbols
     "AttentionWeightedClassifier",
     "EmbeddingDataset",
     "MultiHeadAttentionPoolingClassifier",
@@ -37,4 +38,27 @@ __all__ = [
     "train_random_forest",
     "train_svm",
     "train_xgboost",
+    "JointMultidrugModel",
+    "JointSharedNoDrugControl",
+    "SharedSequenceEncoder",
+    "masked_multitask_loss",
+    "EXP402MHAMeanMax",
+    "AdaptiveFusionESM2Matched",
 ]
+
+_LAZY_MAP = {
+    "JointMultidrugModel": ("joint_multidrug", "JointMultidrugModel"),
+    "JointSharedNoDrugControl": ("joint_multidrug", "JointSharedNoDrugControl"),
+    "SharedSequenceEncoder": ("joint_multidrug", "SharedSequenceEncoder"),
+    "masked_multitask_loss": ("joint_multidrug", "masked_multitask_loss"),
+    "EXP402MHAMeanMax": ("exp402_c1_exploratory", "EXP402MHAMeanMax"),
+    "AdaptiveFusionESM2Matched": ("matched_baselines", "AdaptiveFusionESM2Matched"),
+}
+
+
+def __getattr__(name: str):
+    if name in _LAZY_MAP:
+        mod_name, attr_name = _LAZY_MAP[name]
+        mod = importlib.import_module(f".{mod_name}", __name__)
+        return getattr(mod, attr_name)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
