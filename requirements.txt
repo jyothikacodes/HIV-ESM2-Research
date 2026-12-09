@@ -1,4 +1,4 @@
-# Core scientific computing & evaluation stack (EXP-401 v3.0.0)
+# Core scientific computing & evaluation stack (v3.1.0: EXP-401 & EXP-402)
 numpy>=1.24,<3.0
 pandas>=2.0
 scipy>=1.11

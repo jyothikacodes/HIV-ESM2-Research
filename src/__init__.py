@@ -5,7 +5,7 @@ Evaluation for HIV-1 Phenotypic Drug Resistance Prediction.
 Research Authors: Jyothika A P and Divya Srija
 """
 
-__version__ = "3.0.0"
+__version__ = "3.1.0"
 __author__ = "Jyothika A P, Divya Srija"
 __license__ = "MIT"
 

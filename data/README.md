@@ -21,8 +21,8 @@ data/
 
 ## Cohort Facts (`derived/exp401_split_verification_summary.json`)
 
-- **Source panels:** Protease Inhibitors (`PI`, `99` aa PR, `2,086` raw sequences), `NRTI` (`240` aa RT, `1,714` raw sequences), `NNRTI` (`240` aa RT, `2,066` raw sequences).
-- **Unified evaluated cohort:** `5,846` sample panels (`20` samples excluded at crosswalk curation), `28,164` observed finite drug-FC pairs across `18` antiretroviral drugs (`FC >= 3.0` resistant threshold).
+- **Source panels:** Raw HIVDB TSVs contain `6,310` records (`PI`: `2,171`, `NRTI`: `1,867`, `NNRTI`: `2,272`). Filtering out sequences with unknown (`X`) or stop (`*`) characters across PR `1..99` / RT `1..240` leaves `5,866` processed/embedded rows (`PI`: `2,086`, `NRTI`: `1,714`, `NNRTI`: `2,066`; see [`docs/data_dictionary.md`](../docs/data_dictionary.md)).
+- **Unified evaluated cohort:** `5,846` sample panels (`2,086` PI + `1,714` NRTI + `2,046` NNRTI = `3,760` RT panels), after excluding `20` `NNRTI` rows (`NaN` across all `18` panel drugs, tested only on non-panel drugs such as `DOR`), with `28,164` observed finite drug-FC pairs across `18` antiretroviral drugs (`FC >= 3.0` resistant threshold; `0` panel labels dropped).
 - **Clusters:** `4,373` canonical isolates (`0` canonical isolates with multiple sequence hashes) and `4,017` unique MD5 sequences (`142` unique sequences shared across isolate clusters).
 - **Outer splits:**
   - **Track B (Primary):** 3-fold stratified group split on `sequence_hash_md5` (`0` sequence crossings, `0` isolate crossings).

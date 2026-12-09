@@ -16,7 +16,7 @@ This repository presents two audited multi-drug configurations evaluated on the 
 2. **`EXP402_MHA_MeanMax` (`EXP-402` Stage 7, `2,112,646` params, `15` Track B checkpoints):** Extends `EXP401_Joint` on Track B (`5` seeds × `3` folds) with **4-head rarity-modulated drug cross-attention** ($\gamma_{\text{init}} = (0.0, 0.25, 0.5, 1.0)$) and **masked hybrid Mean+Max global pooling**, evaluated alongside post-hoc training-only **rare-mutation stratification** and **residue-level cross-attention analysis**.
 
 > [!NOTE]
-> Earlier historical `v2.2.0` single-seed results (`results/historical/`) and contaminated Phase 5.1/5.3 prototypes are archived or excluded. Do **not** compare numerics directly to Hayden Farquhar's reported `0.968` ROC-AUC ([`HIV-ESM-2`](https://github.com/hayden-farquhar/HIV-ESM-2)): datasets, splits, and preprocessing protocols differ.
+> Earlier historical `v2.2.0` single-seed results (`results/historical/`) and contaminated Phase 5.1/5.3 prototypes are archived or excluded. Do **not** compare numerics directly to Hayden Farquhar's reported `0.968` ROC-AUC ([Farquhar, 2026](docs/REFERENCES.md); [`HIV-ESM-2`](https://github.com/hayden-farquhar/HIV-ESM-2)): datasets, splits, and preprocessing protocols differ.
 
 ---
 
@@ -90,7 +90,7 @@ Extracting eval-mode held-out cross-attention across all 15 checkpoints per mode
 | [`scripts/`](scripts/) | Preprocessing, EXP-401 training/evaluation (`evaluation/`, `training/`), and EXP-402 Stage 7 & follow-up CLIs ([`scripts/exp402/`](scripts/exp402/)) |
 | [`results/`](results/) | Aggregate EXP-401 CSVs (`summary/`, `per_drug/`, `calibration/`, `statistics/`) and EXP-402 Stage 7 / follow-up CSVs ([`results/exp402/`](results/exp402/)) |
 | [`figures/`](figures/) | Audited EXP-401 plots (`fig1`–`fig7`) and EXP-402 plots ([`figures/exp402/`](figures/exp402/)) — see [`figures/README.md`](figures/README.md) |
-| [`docs/`](docs/) | Architecture, EXP-402 protocol, rare-mutation methodology, residue attention analysis, statistics, reproducibility, data availability, & limitations |
+| [`docs/`](docs/) | Architecture, EXP-402 protocol, reconciled data dictionary, verified [`REFERENCES.md`](docs/REFERENCES.md), [`MANUSCRIPT_METADATA_CHECKLIST.md`](docs/MANUSCRIPT_METADATA_CHECKLIST.md), rare-mutation & attention docs, reproducibility, & limitations |
 | [`tests/`](tests/) | Unit, gradient, split-invariant, schema-parity, EXP-402 release reconciliation, and privacy/hygiene tests |
 
 ---
@@ -114,4 +114,4 @@ Extracting eval-mode held-out cross-attention across all 15 checkpoints per mode
 ## 7. Citation, License & Limitations
 
 - See [`docs/limitations.md`](docs/limitations.md) for full cohort, ensemble significance, attention-causality, and subtype scope caveats.
-- Cite via [`CITATION.cff`](CITATION.cff) (`Jyothika A P and Divya Srija`, MIT License preserving upstream attribution to [Hayden Farquhar (2025)](https://github.com/hayden-farquhar/HIV-ESM-2) and ESM-2 [Rives et al., 2021]).
+- Cite via [`CITATION.cff`](CITATION.cff) and [`docs/REFERENCES.md`](docs/REFERENCES.md) (`Jyothika A P and Divya Srija`, MIT License, `v3.1.0`, preserving upstream attribution to [Hayden Farquhar (2026)](https://doi.org/10.1093/bioinformatics/btag260), ESM-2 [Lin et al., 2023], Stanford HIVDB [Rhee et al., 2003; Shafer, 2006], and IAS–USA 2022 [Wensing et al., 2022]). Unconfirmed manuscript fields (affiliations, ORCIDs, corresponding email, funding, exact HIVDB download date) are tracked in [`docs/MANUSCRIPT_METADATA_CHECKLIST.md`](docs/MANUSCRIPT_METADATA_CHECKLIST.md).
