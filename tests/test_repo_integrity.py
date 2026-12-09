@@ -60,6 +60,10 @@ def test_all_publication_figures_and_executed_notebooks_exist():
         "per_drug/fig5_low_sample_difficult_drugs.png",
         "interpretability/fig6_mechanism_ablation_decomposition.png",
         "performance/fig7_calibration_and_brier.png",
+        "exp402/fig1_rare_mutation_comparison.png",
+        "exp402/fig2_head_gamma_specialization.png",
+        "exp402/fig3_m184v_k103n_hotspot_specificity.png",
+        "exp402/fig4_drm_enrichment_18drugs.png",
     ]
     for rel in expected_figs:
         p = REPO_ROOT / "figures" / rel

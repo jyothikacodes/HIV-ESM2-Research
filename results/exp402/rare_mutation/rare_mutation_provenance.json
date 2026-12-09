@@ -1,0 +1,15 @@
+{
+  "script": "scripts/exp402/run_exp402_rare_mutation_eval.py",
+  "python": "3.10.20",
+  "platform": "Linux-5.15.0-113-generic-x86_64-with-glibc2.31",
+  "numpy": "2.2.6",
+  "pandas": "2.3.3",
+  "sklearn": "1.7.2",
+  "n_boot_strata": 5000,
+  "n_boot_per_drug": 2000,
+  "boot_seed": 20261208,
+  "duration_s": 254.97,
+  "exp402_config_sha256": "3fded3c675d5057ca4458537a48279255d702b233444eab463cce41397c6ed1b",
+  "exp402_ensemble_oof_sha256": "5970effc4cf7e535c4fa1afca5f11ab05eadb6131b802663acb0d1f732497368",
+  "exp401_ensemble_oof_sha256": "2e0a41c7ae1cd1ada9aff7a80b0d0ce2917adcb05aa3ec217fc978dd2e4b171d"
+}

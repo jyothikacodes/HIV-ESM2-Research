@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 title: "HIV-ESM2-Research: Joint Multi-Drug Protein Language Modeling for HIV-1 Drug Resistance"
-message: "If you use this software or the audited EXP-401 benchmarks, please cite it using the metadata below."
+message: "If you use this software or the audited EXP-401 and EXP-402 benchmarks, please cite it using the metadata below."
 type: software
-version: "3.0.0"
-date-released: "2026-12-05"
+version: "3.1.0"
+date-released: "2026-12-09"
 license: MIT
 repository-code: "https://github.com/jyothikacodes/HIV-ESM2-Research"
 authors:

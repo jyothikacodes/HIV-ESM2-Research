@@ -1,0 +1,36 @@
+{
+  "script": "scripts/exp402/run_exp402_denominator_sensitivity.py",
+  "python": "3.10.20",
+  "platform": "Linux-5.15.0-113-generic-x86_64-with-glibc2.31",
+  "n_boot": 5000,
+  "boot_seed_base": 20261208,
+  "unique_seq_denominators": {
+    "fold1": {
+      "pi_denom": 1291,
+      "rt_denom": 1387
+    },
+    "fold2": {
+      "pi_denom": 1283,
+      "rt_denom": 1396
+    },
+    "fold3": {
+      "pi_denom": 1300,
+      "rt_denom": 1377
+    }
+  },
+  "unique_isolate_denominators": {
+    "fold1": {
+      "pi_denom": 1402,
+      "rt_denom": 1537
+    },
+    "fold2": {
+      "pi_denom": 1364,
+      "rt_denom": 1522
+    },
+    "fold3": {
+      "pi_denom": 1406,
+      "rt_denom": 1515
+    }
+  },
+  "duration_s": 234.48
+}

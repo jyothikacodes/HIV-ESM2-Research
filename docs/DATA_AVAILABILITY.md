@@ -5,7 +5,7 @@
 This repository publishes **derived aggregate scientific outputs and split verification manifests** directly under `results/` and `data/derived/`:
 
 - [`data/derived/exp401_split_verification_summary.json`](../data/derived/exp401_split_verification_summary.json): Verified cohort counts (`5,846` evaluated panels, `28,164` finite drug-phenotype labels, `4,373` canonical isolates, `4,017` unique sequence MD5 hashes), cross-fold crossing audits (`0` for Track B), and per-drug / per-fold class balance.
-- [`results/summary/`](../results/summary/), [`results/per_drug/`](../results/per_drug/), [`results/calibration/`](../results/calibration/), [`results/statistics/`](../results/statistics/), [`results/performance/`](../results/performance/): Complete audited metrics across all models, seeds, 5-seed ensembles, 18 drugs, 10-bin reliability diagrams, and cluster-bootstrap hypothesis tests ($B=10{,}000$).
+- [`results/summary/`](../results/summary/), [`results/per_drug/`](../results/per_drug/), [`results/calibration/`](../results/calibration/), [`results/statistics/`](../results/statistics/), [`results/performance/`](../results/performance/), [`results/exp402/`](../results/exp402/validation_checks_summary.json): Complete audited **aggregate** tables across EXP-401 and EXP-402 Stage 7, 10-bin reliability diagrams, cluster-bootstrap hypothesis tests ($B=10{,}000$), outer-train rare-mutation & denominator-sensitivity tables ($B=5{,}000$), and residue-attention aggregate summaries. *(Sample-level isolate annotations such as `sample_rarity_annotations.csv` and per-isolate OOF files are excluded under data-restriction policies and reproducible locally under Tier 2.)*
 
 ## 2. External Data Required for Full Reproduction (Tier 2)
 

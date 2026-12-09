@@ -1,0 +1,25 @@
+{
+  "rarity_samples_verified": 5846,
+  "oof_observations_verified": 28164,
+  "all_lt1pct_obs": 13744,
+  "all_ge1pct_obs": 14420,
+  "all_lt5pct_obs": 23308,
+  "all_ge5pct_obs": 4856,
+  "matched_counts_across_models": true,
+  "zero_degenerate_bootstrap_draws": true,
+  "denominator_sensitivity_rows": 60,
+  "gammas_h0_to_h3": [
+    0.01049,
+    0.26524,
+    0.51713,
+    1.00563
+  ],
+  "head_seed_uncertainty_rows": 4,
+  "hotspot_unpaired_ci_rows": 48,
+  "hotspot_paired_ci_rows": 18,
+  "drm_enrichment_rows": 144,
+  "hotspot_rows": 306,
+  "stage5_files_verified": 12,
+  "stage7_ensemble_oof_untouched": true,
+  "exp401_ensemble_oof_untouched": true
+}

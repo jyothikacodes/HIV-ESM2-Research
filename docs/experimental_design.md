@@ -36,10 +36,10 @@ Training executed on an NVIDIA H100 PCIe MIG `2g.20gb` slice with pure `float32`
 
 Switching from 18 separate per-drug neural models to one joint multi-drug model reduced neural checkpoints from **720 to 40** (`18×` fewer artifacts) and reduced total neural wall time by **2.41×** (`155.28 min` vs `374.35 min`).
 
-## 4. Exploratory Status of EXP-402 (`configs/exp402_c1_exploratory_config.json`)
+## 4. EXP-402 Stage 7 Track B Confirmation (`configs/exp402_c1_config.json`)
 
-**EXP-402** (`EXP402MHAMeanMax`, `2,112,646` params in [`src/models/exp402_c1_exploratory.py`](../src/models/exp402_c1_exploratory.py)) explored augmenting `EXP401_Joint` with multi-head cross-attention, max+mean residue pooling, and a direct global skip branch.
+**EXP-402** (`EXP402MHAMeanMax`, `2,112,646` params in [`src/models/exp402_c1_exploratory.py`](../src/models/exp402_c1_exploratory.py)) extends `EXP401_Joint` with 4-head rarity-conditioned cross-attention ($\gamma_{\text{init}} = [0.0, 0.25, 0.5, 1.0]$) and masked hybrid `[h_mean, h_max]` pooling.
 
-- **Stage 6 Single-Seed Pilot (Track B, `seed=42` only):** Completed on `H100 MIG 2g.20gb` (`464.49 s`, `676.12 MiB` VRAM), reaching `0.95860` macro AUROC vs `EXP401_Joint [Seed 42]` `0.95521` (`+0.00339`, $95\%$ CI $[+0.00095, +0.00581]$, $p = 0.006799$).
-- **Stage 7 Confirmation (Blocked):** Full 5-seed confirmation across seeds and Track A was blocked prior to training start by a host NVIDIA NVML / device cgroup outage (`NVML_ERROR_UNKNOWN (999)`, `CUDA_ERROR_NO_DEVICE (100)`).
-- **Reporting Rule:** EXP-402 metrics are archived strictly in [`results/exploratory_exp402/`](../results/exploratory_exp402/) and **must never** be combined with or promoted above EXP-401's completed five-seed Track B & Track A findings.
+- **Stage 6 Single-Seed Pilot (Archived in `results/exploratory_exp402/`):** Track B `seed=42` pilot (`464.49 s`, `676.12 MiB` VRAM, `0.95860` macro AUROC).
+- **Stage 7 Five-Seed Track B Completion (`results/exp402/stage7/`):** Completed across all 5 seeds (`42, 123, 456, 789, 101112`; `15` checkpoints, peak VRAM `676.12 MiB`), yielding `0.95466 ± 0.00252` 5-seed mean AUROC ($+0.00147$ vs `EXP401_Joint`, $p_{\text{Holm}}=0.008999$) and `0.96224` 5-seed ensemble AUROC ($+0.00095$, $p_{\text{Holm}}=0.2102$, non-significant). Track A was not run in Stage 7.
+- Detailed architecture, statistical comparisons, and follow-up analyses are documented in [`docs/exp402_architecture_and_protocol.md`](exp402_architecture_and_protocol.md), [`docs/rare_mutation_methodology.md`](rare_mutation_methodology.md), and [`docs/residue_attention_analysis.md`](residue_attention_analysis.md).
