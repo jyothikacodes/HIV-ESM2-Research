@@ -1,12 +1,10 @@
 # Publication Figures
 
-All publication figures are generated programmatically from audited CSV/JSON outputs in `results/` and `data/derived/` by running:
+Publication figures are generated programmatically from audited CSV/JSON outputs in `results/`:
+- **EXP-401 figures (`fig1`–`fig7`):** `python scripts/analysis/generate_publication_figures.py`
+- **EXP-402 figures (`exp402/fig1`–`fig4`):** `python scripts/exp402/generate_exp402_figures_and_validate.py`
 
-```bash
-python scripts/analysis/generate_publication_figures.py
-```
-
-## Figure Inventory
+## EXP-401 Figure Inventory (`v3.0.0`, Preserved Unchanged)
 
 | Figure | File | Source Artifacts | Description |
 | --- | --- | --- | --- |
@@ -17,3 +15,12 @@ python scripts/analysis/generate_publication_figures.py
 | **Figure 5** | [`per_drug/fig5_low_sample_difficult_drugs.png`](per_drug/fig5_low_sample_difficult_drugs.png) | [`PER_DRUG_METRICS.csv`](../results/per_drug/PER_DRUG_METRICS.csv) | Focused comparison on the difficult / low-sample subset (`DDI`, `TDF`, `ETR`, `D4T`, `RPV`) across both 5-Seed Mean ± SD and 5-Seed Ensemble |
 | **Figure 6** | [`interpretability/fig6_mechanism_ablation_decomposition.png`](interpretability/fig6_mechanism_ablation_decomposition.png) | [`PER_DRUG_METRICS.csv`](../results/per_drug/PER_DRUG_METRICS.csv) | Mechanistic ablation decomposition separating Shared-Backbone gain (`JointSharedNoDrugControl - M01_Matched`) from Drug-Conditioning gain (`EXP401_Joint - JointSharedNoDrugControl`) |
 | **Figure 7** | [`performance/fig7_calibration_and_brier.png`](performance/fig7_calibration_and_brier.png) | [`CALIBRATION_SUMMARY.csv`](../results/calibration/CALIBRATION_SUMMARY.csv), [`reliability_bins_track_b.csv`](../results/calibration/reliability_bins_track_b.csv) | Track B 10-bin reliability diagram (5-Seed Ensemble) and Macro Brier Score / Raw ECE / OOF Recalibrated ECE |
+
+## EXP-402 Track B & Follow-Up Figures (`figures/exp402/`)
+
+| Figure | File | Source Artifacts | Description & Scientific Safeguards |
+| --- | --- | --- | --- |
+| **EXP-402 Fig 1** | [`exp402/fig1_rare_mutation_comparison.png`](exp402/fig1_rare_mutation_comparison.png) | [`rare_mutation_stratum_metrics.csv`](../results/exp402/rare_mutation/rare_mutation_stratum_metrics.csv), [`rare_mutation_paired_bootstrap.csv`](../results/exp402/rare_mutation/rare_mutation_paired_bootstrap.csv) | Full `[0, 1]` AUROC scale with `±1` seed SD alongside zoomed `5,000`-draw cluster-bootstrap `Δ AUROC` 95% CIs distinguishing 5-seed mean gains (`<1%`, `<5%`, `DRM <5%`), `M184V/K103N` attenuation, and non-significant 5-seed ensemble AUROC |
+| **EXP-402 Fig 2** | [`exp402/fig2_head_gamma_specialization.png`](exp402/fig2_head_gamma_specialization.png) | [`head_specialization_seed_uncertainty.csv`](../results/exp402/residue_interpretability/head_specialization_seed_uncertainty.csv), [`context_gate_seed_uncertainty.csv`](../results/exp402/residue_interpretability/context_gate_seed_uncertainty.csv) | Per-head rare/common residue attention (`5`-seed Mean ± SD, disclosing partial induction by the $\gamma_h \log(w_{\text{rare}})$ prior) and per-drug context gate weights retaining `~36–47%` global pooling |
+| **EXP-402 Fig 3** | [`exp402/fig3_m184v_k103n_hotspot_specificity.png`](exp402/fig3_m184v_k103n_hotspot_specificity.png) | [`hotspot_unpaired_ci.csv`](../results/exp402/residue_interpretability/hotspot_unpaired_ci.csv), [`hotspot_paired_specificity_ci.csv`](../results/exp402/residue_interpretability/hotspot_paired_specificity_ci.csv) | Separates confounded unpaired carrier-vs-WT comparisons (all 4 EXP-402/EXP-401 groups with 95% CI; `~2×` DRM burden) from paired identical-carrier cross-drug specificity (`3TC−AZT`, `EFV−ETR/RPV`), explicitly framed as non-causal |
+| **EXP-402 Fig 4** | [`exp402/fig4_drm_enrichment_18drugs.png`](exp402/fig4_drm_enrichment_18drugs.png) | [`drm_enrichment_by_drug.csv`](../results/exp402/residue_interpretability/drm_enrichment_by_drug.csv) | Separates PI (`L=99`, max `4.95×`) vs. RT (`L=240`, max `12.0×`) theoretical Top-20 enrichment ceilings, compares Resistant-Only (`18/18` sig) vs. `Res − Sus` Differential (`15/18` sig; `3TC/ABC/TDF` `ns`), and discloses the uniform-position permutation exchangeability limit |

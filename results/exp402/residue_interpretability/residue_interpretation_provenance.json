@@ -1,0 +1,10 @@
+{
+  "script": "scripts/exp402/run_exp402_residue_interpretation.py",
+  "python": "3.10.20",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "gpu_name": "NVIDIA H100 PCIe MIG 2g.20gb",
+  "n_perm": 10000,
+  "perm_seed": 20261208,
+  "duration_s": 1285.9
+}

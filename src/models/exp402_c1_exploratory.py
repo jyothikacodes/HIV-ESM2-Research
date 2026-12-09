@@ -1,12 +1,13 @@
 """
-Exploratory EXP-402 Candidate C1 Architecture: EXP402MHAMeanMax.
+EXP-402 Candidate C1 Architecture: EXP402MHAMeanMax.
 
 PROVENANCE & SCOPE NOTE:
-  This architecture (2,112,646 trainable parameters) was implemented and tested
-  on CPU (10/10 unit tests passing) and evaluated in a blocked exploratory
-  Stage 6 one-seed Track B pilot (seed=42 only). Full five-seed EXP-402
-  evaluation remains blocked by a host NVIDIA NVML/cgroup outage and is NOT
-  part of the completed five-seed EXP-401 benchmark claims.
+  This architecture (2,112,646 trainable parameters) extends EXP401_Joint with
+  4-head rarity-modulated drug cross-attention (`gamma_init = (0.0, 0.25, 0.5, 1.0)`)
+  and masked hybrid [h_mean, h_max] global residue pooling. It completed full
+  5-seed Track B Stage 7 evaluation (15 checkpoints across seeds 42, 123, 456, 789,
+  101112) as well as post-hoc rare-mutation and residue-attention follow-up analyses
+  in `results/exp402/`. Track A confirmation remains out of scope for Stage 7.
 """
 
 import math

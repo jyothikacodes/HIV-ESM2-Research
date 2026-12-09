@@ -1,0 +1,13 @@
+stratum_id,alt_denominator,n_samples_panel_row,n_samples_alt,delta_samples,sample_jaccard,sample_agreement_pct,n_obs_panel_row,n_obs_alt,obs_agreement_pct
+all_mut_lt_1pct,unique_seq,2840,2688,-152,0.94648,97.4,13744,12925,97.092
+all_mut_lt_1pct,unique_isolate,2840,2891,51,0.97281,98.649,13744,13940,98.906
+all_mut_lt_5pct,unique_seq,4840,4749,-91,0.97915,98.272,23308,22922,98.495
+all_mut_lt_5pct,unique_isolate,4840,4846,6,0.98728,98.939,23308,23331,99.208
+all_mut_unseen_0pct,unique_seq,485,485,0,1.0,100.0,2237,2237,100.0
+all_mut_unseen_0pct,unique_isolate,485,485,0,1.0,100.0,2237,2237,100.0
+all_mut_0_to_1pct,unique_seq,2355,2203,-152,0.93546,97.4,11507,10688,97.092
+all_mut_0_to_1pct,unique_isolate,2355,2406,51,0.96736,98.649,11507,11703,98.906
+drm_mut_lt_1pct,unique_seq,1154,1083,-71,0.93847,98.785,5850,5478,98.679
+drm_mut_lt_1pct,unique_isolate,1154,1140,-14,0.95567,99.111,5850,5789,99.251
+drm_mut_lt_5pct,unique_seq,3172,3106,-66,0.96679,98.187,15455,15128,98.299
+drm_mut_lt_5pct,unique_isolate,3172,3220,48,0.98509,99.179,15455,15650,99.308

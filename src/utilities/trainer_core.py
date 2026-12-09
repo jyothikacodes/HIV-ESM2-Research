@@ -517,6 +517,22 @@ def instantiate_joint_model(model_key: str, model_cfg: dict) -> torch.nn.Module:
             num_genes=model_cfg["num_genes"],
             dropout=model_cfg["dropout"],
         )
+    from src.models.exp402_c1_exploratory import EXP402MHAMeanMax
+
+    if model_key == "EXP402_MHA_MeanMax":
+        return EXP402MHAMeanMax(
+            d_in=model_cfg["d_in"],
+            d_model=model_cfg["d_model"],
+            n_heads=model_cfg["n_heads"],
+            n_cross_heads=model_cfg["n_cross_heads"],
+            d_ff=model_cfg["d_ff"],
+            max_len=model_cfg["max_seq_len"],
+            num_drugs=model_cfg["num_drugs"],
+            num_classes=model_cfg["num_classes"],
+            num_genes=model_cfg["num_genes"],
+            dropout=model_cfg["dropout"],
+            gamma_init=model_cfg["gamma_init"],
+        )
     raise ValueError(f"Unsupported joint model_key: {model_key}")
 
 
