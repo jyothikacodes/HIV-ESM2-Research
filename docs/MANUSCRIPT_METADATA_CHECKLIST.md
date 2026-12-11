@@ -1,41 +1,37 @@
 # Author & Manuscript Metadata Checklist
 
-This checklist tracks verified repository metadata and explicitly highlights unconfirmed manuscript fields using placeholders so no affiliations, identifiers, funding details, or dates are fabricated prior to journal submission.
+This checklist records confirmed repository and manuscript author metadata alongside the remaining pre-submission items requiring author confirmation.
 
 ---
 
-## 1. Confirmed Repository Metadata
+## 1. Confirmed Author Order, Affiliations & Authorship Statement
 
-| Field | Verified Value | Source |
-| --- | --- | --- |
-| **Authors** | **Jyothika A P**, **Divya Srija** | [`README.md`](../README.md), [`CITATION.cff`](../CITATION.cff), [`src/__init__.py`](../src/__init__.py) |
-| **Software Version (Target Administrative Release)** | `3.1.0` | [`CITATION.cff`](../CITATION.cff), [`src/__init__.py`](../src/__init__.py) |
-| **Software License** | `MIT` (copyright 2026 Jyothika A P, Divya Srija; upstream copyright 2026 Hayden Farquhar) | [`LICENSE`](../LICENSE) |
-| **Public Repository** | <https://github.com/jyothikacodes/HIV-ESM2-Research> | [`CITATION.cff`](../CITATION.cff) |
-| **Primary Dataset Source** | Stanford University HIV Drug Resistance Database (HIVDB) | <https://hivdb.stanford.edu/pages/genopheno.dataset.html> |
+### Manuscript Author Block (Canonical Order)
+
+**Jyothika A P**<sup>1,\*</sup>, **Divya Srija**<sup>2,\*</sup>
+
+- <sup>1</sup> Department of Computer Science and Engineering, Indian Institute of Information Technology Kottayam (IIIT Kottayam), Kottayam, Kerala, India (`jyothikapratheep@gmail.com`)
+- <sup>2</sup> Department of Bioinformatics, Amity University, Noida, Uttar Pradesh, India (`divyasrija160105@gmail.com`)
+
+<sup>\*</sup> *Jyothika A P and Divya Srija contributed equally to this work and share equal first authorship.*
+
+### Structured Author Summary
+
+| Order | Full Name | Affiliation | Email |
+| --- | --- | --- | --- |
+| **1 (First Author)** | **Jyothika A P** | Department of Computer Science and Engineering, Indian Institute of Information Technology Kottayam (IIIT Kottayam), Kottayam, Kerala, India | `jyothikapratheep@gmail.com` |
+| **2 (Second Author)** | **Divya Srija** | Department of Bioinformatics, Amity University, Noida, Uttar Pradesh, India | `divyasrija160105@gmail.com` |
 
 ---
 
-## 2. Unconfirmed Fields Requiring Author Confirmation
+## 2. Immediate Outstanding Items
 
-| Required Manuscript Item | Current Status / Placeholder |
+| Manuscript Item | Status |
 | --- | --- |
-| **Author 1 Affiliation (Jyothika A P)** | `[TO BE CONFIRMED BY AUTHORS — department, institution, city, country]` |
-| **Author 2 Affiliation (Divya Srija)** | `[TO BE CONFIRMED BY AUTHORS — department, institution, city, country]` |
-| **Author 1 ORCID iD** | `[TO BE CONFIRMED BY AUTHORS — e.g., 0000-0000-0000-0000]` |
-| **Author 2 ORCID iD** | `[TO BE CONFIRMED BY AUTHORS — e.g., 0000-0000-0000-0000]` |
-| **Corresponding Author & Email** | `[TO BE CONFIRMED BY AUTHORS — specify designated corresponding author and preferred academic/contact email]` |
-| **Funding / Grant Numbers** | `[TO BE CONFIRMED BY AUTHORS — funding agency, grant ID, or "No external funding received"]` |
-| **Acknowledgments** | `[TO BE CONFIRMED BY AUTHORS — compute facilities, collaborators, or acknowledge Stanford HIVDB curators & Hayden Farquhar MIT software]` |
-| **Competing Interests / Conflict of Interest** | `[TO BE CONFIRMED BY AUTHORS — e.g., "The authors declare no competing interests."]` |
-| **Stanford HIVDB Exact Download Date** | `[TO BE CONFIRMED BY AUTHORS — exact YYYY-MM-DD access date from https://hivdb.stanford.edu/pages/genopheno.dataset.html; raw TSVs do not embed an internal download timestamp]` |
-| **Target Journal & Submission Date** | `[TO BE CONFIRMED BY AUTHORS]` |
+| **Corresponding Author** | Supervising faculty / professor *(personal and contact details handled privately during manuscript submission; omitted from public repository files)* |
+| **Funding Declaration** | Pending author confirmation |
+| **Acknowledgements** | Include only if applicable *(pending author confirmation)* |
+| **Competing Interests** | Pending author confirmation |
+| **Exact Stanford HIVDB Download Date** | **Unknown** — raw HIVDB TSVs contain no embedded download timestamp (`preprocessing_manifest.json` records SHA-256 checksums; local workspace staging timestamps and earlier project records span May–November 2026 without an authoritative retrieval date). Report exact retrieval date only if confirmed from original download records; otherwise cite the HIVDB portal and SHA-256 checksums in [`data/derived/preprocessing_manifest.json`](../data/derived/preprocessing_manifest.json). |
 
----
-
-## 3. Author Contributions (`CRediT` — Requires Confirmation)
-
-No automated provenance file inside the repository assigns granular CRediT roles separately between **Jyothika A P** and **Divya Srija**. Authors should confirm or assign the following roles before submission:
-
-- **Jyothika A P:** `[TO BE CONFIRMED — e.g., Conceptualization, Methodology, Software, Investigation, Formal Analysis, Visualization, Writing – Original Draft, Writing – Review & Editing]`
-- **Divya Srija:** `[TO BE CONFIRMED — e.g., Conceptualization, Validation, Data Curation, Formal Analysis, Writing – Review & Editing]`
+*(Submission-stage tasks — target journal, submission date, and detailed journal `CRediT` taxonomy allocation — are deferred outside this immediate checklist.)*

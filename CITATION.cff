@@ -9,8 +9,12 @@ repository-code: "https://github.com/jyothikacodes/HIV-ESM2-Research"
 authors:
   - given-names: Jyothika
     family-names: "A P"
+    affiliation: "Department of Computer Science and Engineering, Indian Institute of Information Technology Kottayam (IIIT Kottayam), Kottayam, Kerala, India"
+    email: "jyothikapratheep@gmail.com"
   - given-names: Divya
     family-names: Srija
+    affiliation: "Department of Bioinformatics, Amity University, Noida, Uttar Pradesh, India"
+    email: "divyasrija160105@gmail.com"
 keywords:
   - HIV-1
   - drug resistance
