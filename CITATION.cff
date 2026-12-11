@@ -9,8 +9,12 @@ repository-code: "https://github.com/jyothikacodes/HIV-ESM2-Research"
 authors:
   - given-names: Jyothika
     family-names: "A P"
+    affiliation: "Department of Computer Science and Engineering, Indian Institute of Information Technology Kottayam (IIIT Kottayam), Kottayam, Kerala, India"
+    email: "jyothikapratheep@gmail.com"
   - given-names: Divya
     family-names: Srija
+    affiliation: "Department of Bioinformatics, Amity University, Noida, Uttar Pradesh, India"
+    email: "divyasrija160105@gmail.com"
 keywords:
   - HIV-1
   - drug resistance
@@ -21,16 +25,106 @@ keywords:
   - cluster bootstrap
 references:
   - type: article
+    title: "Evolutionary-scale prediction of atomic-level protein structure with a language model"
+    authors:
+      - family-names: Lin
+        given-names: Zeming
+      - family-names: Akin
+        given-names: Halil
+      - family-names: Rao
+        given-names: Roshan
+      - family-names: Rives
+        given-names: Alexander
+    journal: "Science"
+    volume: 379
+    issue: 6637
+    start: 1123
+    end: 1130
+    year: 2023
+    doi: "10.1126/science.ade2574"
+  - type: article
     title: "Biological structure and function emerge from scaling unsupervised learning to 250 million protein sequences"
     authors:
       - family-names: Rives
         given-names: Alexander
     journal: "Proceedings of the National Academy of Sciences"
+    volume: 118
+    issue: 15
     year: 2021
+    doi: "10.1073/pnas.2016239118"
+  - type: article
+    title: "Protein language model embeddings improve HIV drug resistance prediction: a comprehensive benchmark with attention-based interpretability"
+    authors:
+      - family-names: Farquhar
+        given-names: Hayden
+    journal: "Bioinformatics"
+    volume: 42
+    issue: 5
+    year: 2026
+    doi: "10.1093/bioinformatics/btag260"
   - type: software
     title: "HIV-ESM-2"
     authors:
       - family-names: Farquhar
         given-names: Hayden
     repository-code: "https://github.com/hayden-farquhar/HIV-ESM-2"
+    doi: "10.5281/zenodo.19466629"
     year: 2025
+  - type: article
+    title: "Human immunodeficiency virus reverse transcriptase and protease sequence database"
+    authors:
+      - family-names: Rhee
+        given-names: Soo-Yon
+      - family-names: Shafer
+        given-names: Robert W.
+    journal: "Nucleic Acids Research"
+    volume: 31
+    issue: 1
+    start: 298
+    end: 303
+    year: 2003
+    doi: "10.1093/nar/gkg100"
+  - type: article
+    title: "Rationale and uses of a public HIV drug-resistance database"
+    authors:
+      - family-names: Shafer
+        given-names: Robert W.
+    journal: "The Journal of Infectious Diseases"
+    volume: 194
+    issue: "Suppl 1"
+    start: "S51"
+    end: "S58"
+    year: 2006
+    doi: "10.1086/505356"
+  - type: article
+    title: "A novel phenotypic drug susceptibility assay for human immunodeficiency virus type 1"
+    authors:
+      - family-names: Petropoulos
+        given-names: Christos J.
+      - family-names: Whitcomb
+        given-names: Jeannette M.
+    journal: "Antimicrobial Agents and Chemotherapy"
+    volume: 44
+    issue: 4
+    start: 920
+    end: 928
+    year: 2000
+    doi: "10.1128/AAC.44.4.920-928.2000"
+  - type: article
+    title: "2022 Update of the Drug Resistance Mutations in HIV-1"
+    authors:
+      - family-names: Wensing
+        given-names: Annemarie M.
+      - family-names: Calvez
+        given-names: Vincent
+      - family-names: Shafer
+        given-names: Robert W.
+      - family-names: Richman
+        given-names: Douglas D.
+    journal: "Topics in Antiviral Medicine"
+    volume: 30
+    issue: 4
+    start: 559
+    end: 574
+    year: 2022
+    url: "https://pubmed.ncbi.nlm.nih.gov/36375130/"
