@@ -27,14 +27,14 @@ This checklist records confirmed repository and manuscript author metadata along
 
 ---
 
-## 2. Immediate Outstanding Items
+## 2. Manuscript Metadata Status
 
 | Manuscript Item | Status |
 | --- | --- |
 | **Corresponding Author** | **Chandra Mohan D** *(affiliation and contact details handled during manuscript submission / pending confirmation)* |
-| **Funding Declaration** | Pending author confirmation |
-| **Acknowledgements** | Include only if applicable *(pending author confirmation)* |
-| **Competing Interests** | Pending author confirmation |
-| **Exact Stanford HIVDB Download Date** | **Unknown** — raw HIVDB TSVs contain no embedded download timestamp (`preprocessing_manifest.json` records SHA-256 checksums; local workspace staging timestamps and earlier project records span May–November 2026 without an authoritative retrieval date). Report exact retrieval date only if confirmed from original download records; otherwise cite the HIVDB portal and SHA-256 checksums in [`data/derived/preprocessing_manifest.json`](../data/derived/preprocessing_manifest.json). |
+| **Funding Declaration** | **Done** — No funding received. |
+| **Acknowledgements** | **Done** — Professor Chandra Mohan D acknowledged. |
+| **Competing Interests** | **Done** — No competing interests declared. |
+| **Exact Stanford HIVDB Download Date** | **Done** — **November 16, 2026** (`2026-11-16`; SHA-256 checksums of the downloaded raw TSVs are recorded in [`data/derived/preprocessing_manifest.json`](../data/derived/preprocessing_manifest.json)). |
 
 *(Submission-stage tasks — target journal, submission date, and detailed journal `CRediT` taxonomy allocation — are deferred outside this immediate checklist.)*

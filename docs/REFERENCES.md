@@ -18,7 +18,7 @@ This document centralizes verified citations for the protein language model back
 *(Distinguishing the online data portal from peer-reviewed database, assay, and mutation-list publications.)*
 
 3. **Stanford HIV Drug Resistance Database (Web Portal):**
-   Stanford University HIV Drug Resistance Database (HIVDB) — Genotype-Phenotype Dataset Portal: <https://hivdb.stanford.edu/pages/genopheno.dataset.html> (Main portal: <https://hivdb.stanford.edu/>). Dataset access/snapshot date for manuscript reporting: `[TO BE CONFIRMED BY AUTHORS]`.
+   Stanford University HIV Drug Resistance Database (HIVDB) — Genotype-Phenotype Dataset Portal: <https://hivdb.stanford.edu/pages/genopheno.dataset.html> (Main portal: <https://hivdb.stanford.edu/>). Dataset access/snapshot date: **November 16, 2026** (`2026-11-16`; SHA-256 checksums recorded in [`data/derived/preprocessing_manifest.json`](../data/derived/preprocessing_manifest.json)).
 4. **Stanford HIVDB (Primary RT/Protease Database Publication):**
    Rhee, S.-Y., Gonzales, M. J., Kantor, R., Betts, B. J., Ravela, J., & Shafer, R. W. (2003). Human immunodeficiency virus reverse transcriptase and protease sequence database. *Nucleic Acids Research*, **31**(1), 298–303. DOI: [`10.1093/nar/gkg100`](https://doi.org/10.1093/nar/gkg100) | PMID: `12520007` | PMCID: `PMC165547`.
 5. **Stanford HIVDB Rationale & Genotype-Phenotype Uses:**
