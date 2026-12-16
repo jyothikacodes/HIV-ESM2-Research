@@ -1,0 +1,43 @@
+{
+  "title": "HIV-ESM2-Research: Joint Multi-Drug Protein Language Modeling for HIV-1 Drug Resistance",
+  "description": "Reproducible, sequence-disjoint deep-learning benchmark (EXP-401 and EXP-402) using frozen ESM-2 (650M) embeddings, a shared Protease/Reverse-Transcriptase encoder, hierarchical class/drug conditioning, rarity-modulated cross-attention, and cluster-bootstrap inference across 18 HIV-1 antiretrovirals.",
+  "upload_type": "software",
+  "license": "MIT",
+  "version": "3.1.1",
+  "creators": [
+    {
+      "name": "A P, Jyothika",
+      "affiliation": "Department of Computer Science and Engineering, Indian Institute of Information Technology Kottayam (IIIT Kottayam), Kottayam, Kerala, India"
+    },
+    {
+      "name": "Srija, Divya",
+      "affiliation": "Department of Bioinformatics, Amity University, Noida, Uttar Pradesh, India"
+    }
+  ],
+  "keywords": [
+    "HIV-1",
+    "drug resistance",
+    "ESM-2",
+    "protein language model",
+    "multi-task learning",
+    "sequence-disjoint cross-validation",
+    "cluster bootstrap"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/jyothikacodes/HIV-ESM2-Research",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.1093/bioinformatics/btag260",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.19466629",
+      "relation": "isDerivedFrom",
+      "scheme": "doi"
+    }
+  ]
+}
