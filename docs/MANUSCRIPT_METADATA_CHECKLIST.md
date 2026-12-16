@@ -31,9 +31,9 @@ This checklist records confirmed repository and manuscript author metadata along
 
 | Manuscript Item | Status |
 | --- | --- |
-| **Corresponding Author** | **Chandra Mohan D** *(affiliation and contact details handled during manuscript submission / pending confirmation)* |
+| **Corresponding Author** | Handled privately during manuscript submission *(omitted from public repository files)* |
 | **Funding Declaration** | **Done** — No funding received. |
-| **Acknowledgements** | **Done** — Professor Chandra Mohan D acknowledged. |
+| **Acknowledgements** | **Done** *(included in manuscript Declarations; omitted from public repository files)* |
 | **Competing Interests** | **Done** — No competing interests declared. |
 | **Exact Stanford HIVDB Download Date** | **Done** — **November 16, 2026** (`2026-11-16`; SHA-256 checksums of the downloaded raw TSVs are recorded in [`data/derived/preprocessing_manifest.json`](../data/derived/preprocessing_manifest.json)). |
 
