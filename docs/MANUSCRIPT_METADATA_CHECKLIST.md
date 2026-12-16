@@ -4,23 +4,26 @@ This checklist records confirmed repository and manuscript author metadata along
 
 ---
 
-## 1. Confirmed Author Order, Affiliations & Authorship Statement
+## 1. Confirmed Author Order, Affiliations & Contributions
 
 ### Manuscript Author Block (Canonical Order)
 
-**Jyothika A P**<sup>1,\*</sup>, **Divya Srija**<sup>2,\*</sup>
+**Jyothika A P**<sup>1</sup>, **Divya Srija**<sup>2</sup>
 
 - <sup>1</sup> Department of Computer Science and Engineering, Indian Institute of Information Technology Kottayam (IIIT Kottayam), Kottayam, Kerala, India (`jyothikapratheep@gmail.com`)
 - <sup>2</sup> Department of Bioinformatics, Amity University, Noida, Uttar Pradesh, India (`divyasrija160105@gmail.com`)
 
-<sup>\*</sup> *Jyothika A P and Divya Srija contributed equally to this work and share equal first authorship.*
+### Author Contributions
+
+- **Jyothika A P:** Completed the major part of the implementation.
+- **Divya Srija:** Completed the major part of the manuscript preparation.
 
 ### Structured Author Summary
 
-| Order | Full Name | Affiliation | Email |
-| --- | --- | --- | --- |
-| **1 (First Author)** | **Jyothika A P** | Department of Computer Science and Engineering, Indian Institute of Information Technology Kottayam (IIIT Kottayam), Kottayam, Kerala, India | `jyothikapratheep@gmail.com` |
-| **2 (Second Author)** | **Divya Srija** | Department of Bioinformatics, Amity University, Noida, Uttar Pradesh, India | `divyasrija160105@gmail.com` |
+| Order | Full Name | Affiliation | Email | Primary Contribution |
+| --- | --- | --- | --- | --- |
+| **1 (First Author)** | **Jyothika A P** | Department of Computer Science and Engineering, Indian Institute of Information Technology Kottayam (IIIT Kottayam), Kottayam, Kerala, India | `jyothikapratheep@gmail.com` | Major part of the implementation |
+| **2 (Second Author)** | **Divya Srija** | Department of Bioinformatics, Amity University, Noida, Uttar Pradesh, India | `divyasrija160105@gmail.com` | Major part of the manuscript preparation |
 
 ---
 
@@ -28,7 +31,7 @@ This checklist records confirmed repository and manuscript author metadata along
 
 | Manuscript Item | Status |
 | --- | --- |
-| **Corresponding Author** | Supervising faculty / professor *(personal and contact details handled privately during manuscript submission; omitted from public repository files)* |
+| **Corresponding Author** | **Chandra Mohan D** *(affiliation and contact details handled during manuscript submission / pending confirmation)* |
 | **Funding Declaration** | Pending author confirmation |
 | **Acknowledgements** | Include only if applicable *(pending author confirmation)* |
 | **Competing Interests** | Pending author confirmation |
