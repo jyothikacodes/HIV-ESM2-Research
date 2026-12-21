@@ -71,7 +71,7 @@ references:
         given-names: Hayden
     repository-code: "https://github.com/hayden-farquhar/HIV-ESM-2"
     doi: "10.5281/zenodo.19466629"
-    year: 2025
+    year: 2026
   - type: article
     title: "Human immunodeficiency virus reverse transcriptase and protease sequence database"
     authors:

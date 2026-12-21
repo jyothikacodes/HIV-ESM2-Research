@@ -30,4 +30,4 @@ Clear methodological transparency requires stating explicitly what **EXP-401** a
 
 ## 5. Non-Comparability With External Benchmarks
 
-- **Hayden Farquhar (2025) [`HIV-ESM-2`](https://github.com/hayden-farquhar/HIV-ESM-2):** Differences in dataset curation, split construction, and missing-label structure preclude direct numerical comparisons with `0.968` ROC-AUC. Historical `v2.2.0` baselines remain isolated in [`results/historical/`](../results/historical/).
+- **Hayden Farquhar (2026) [`HIV-ESM-2`](https://github.com/hayden-farquhar/HIV-ESM-2):** Differences in dataset curation, split construction, and missing-label structure preclude direct numerical comparisons with `0.968` ROC-AUC. Historical `v2.2.0` baselines remain isolated in [`results/historical/`](../results/historical/).

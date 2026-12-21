@@ -8,9 +8,10 @@ dependencies:
   - numpy>=1.24,<3.0
   - pandas>=2.0
   - scipy>=1.11
-  - scikit-learn>=1.3
+  - scikit-learn=1.7.2  # pinned: split fold assignment is version-dependent
   - matplotlib>=3.7
   - seaborn>=0.13
+  - tqdm>=4.65
   - jupyter
   - nbconvert>=7.0
   - nbformat>=5.7
