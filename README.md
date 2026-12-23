@@ -1,10 +1,12 @@
 # HIV-ESM2-Research: Joint Multi-Drug Protein Language Modeling for HIV-1 Drug Resistance
 
-**Authors:** **Jyothika A P**<sup>1</sup> and **Divya Srija**<sup>2</sup>
+**Authors:** **Jyothika A P**<sup>1</sup>, **Divya Srija**<sup>2</sup> and **Chandra Mohan Dasari**<sup>3,\*</sup>
 
 - <sup>1</sup> Department of Computer Science and Engineering, Indian Institute of Information Technology Kottayam (IIIT Kottayam), Kottayam, Kerala, India — [`jyothikapratheep@gmail.com`](mailto:jyothikapratheep@gmail.com)
 - <sup>2</sup> Department of Bioinformatics, Amity University, Noida, Uttar Pradesh, India — [`divyasrija160105@gmail.com`](mailto:divyasrija160105@gmail.com)
-- **Contributions:** Jyothika A P completed the major part of the implementation; Divya Srija completed the major part of the manuscript preparation.
+- <sup>3</sup> Department of Computer Science, Indian Institute of Information Technology, Design and Manufacturing (IIITDM) Kurnool, Kurnool, Andhra Pradesh, India
+- <sup>\*</sup> Corresponding author (contact details supplied at manuscript submission).
+- **Contributions:** Jyothika A P completed the major part of the implementation; Divya Srija completed the major part of the manuscript preparation; Chandra Mohan Dasari provided supervision, methodological guidance, and critical revision of the manuscript.
 
 A reproducible, internally validated deep-learning benchmark and codebase (**EXP-401** and **EXP-402**) for predicting HIV-1 phenotypic drug resistance across **18 antiretrovirals** (`8` Protease Inhibitors, `6` NRTIs, `4` NNRTIs) using frozen per-residue **ESM-2 (650M)** representations, a shared Protease/Reverse-Transcriptase encoder, hierarchical drug-class conditioning, rarity-modulated cross-attention, and strict sequence-disjoint cross-validation with cluster-bootstrap inference.
 
@@ -119,4 +121,4 @@ Extracting eval-mode held-out cross-attention across all 15 checkpoints per mode
 ## 7. Citation, License & Limitations
 
 - See [`docs/limitations.md`](docs/limitations.md) for full cohort, ensemble significance, attention-causality, and subtype scope caveats.
-- Cite via [`CITATION.cff`](CITATION.cff) and [`docs/REFERENCES.md`](docs/REFERENCES.md) (`Jyothika A P and Divya Srija`, MIT License; current release `v3.1.2`, preserving upstream attribution to [Hayden Farquhar (2026)](https://doi.org/10.1093/bioinformatics/btag260), ESM-2 [Lin et al., 2023], Stanford HIVDB [Rhee et al., 2003; Shafer, 2006], and IAS–USA 2022 [Wensing et al., 2022]). Manuscript declarations and journal-submission checklist items are tracked in [`docs/MANUSCRIPT_METADATA_CHECKLIST.md`](docs/MANUSCRIPT_METADATA_CHECKLIST.md).
+- Cite via [`CITATION.cff`](CITATION.cff) and [`docs/REFERENCES.md`](docs/REFERENCES.md) (`Jyothika A P, Divya Srija and Chandra Mohan Dasari`, MIT License; current release `v3.1.2`, preserving upstream attribution to [Hayden Farquhar (2026)](https://doi.org/10.1093/bioinformatics/btag260), ESM-2 [Lin et al., 2023], Stanford HIVDB [Rhee et al., 2003; Shafer, 2006], and IAS–USA 2022 [Wensing et al., 2022]). Manuscript declarations and journal-submission checklist items are tracked in [`docs/MANUSCRIPT_METADATA_CHECKLIST.md`](docs/MANUSCRIPT_METADATA_CHECKLIST.md).

@@ -2,11 +2,11 @@
 HIV-ESM2-Research: Multi-Drug ESM-2 Representation Learning and Sequence-Aware
 Evaluation for HIV-1 Phenotypic Drug Resistance Prediction.
 
-Research Authors: Jyothika A P and Divya Srija
+Research Authors: Jyothika A P, Divya Srija and Chandra Mohan Dasari
 """
 
 __version__ = "3.1.2"
-__author__ = "Jyothika A P, Divya Srija"
+__author__ = "Jyothika A P, Divya Srija, Chandra Mohan Dasari"
 __license__ = "MIT"
 
 import importlib
