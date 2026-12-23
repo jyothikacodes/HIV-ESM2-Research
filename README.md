@@ -6,7 +6,7 @@
 - <sup>2</sup> Department of Bioinformatics, Amity University, Noida, Uttar Pradesh, India — [`divyasrija160105@gmail.com`](mailto:divyasrija160105@gmail.com)
 - **Contributions:** Jyothika A P completed the major part of the implementation; Divya Srija completed the major part of the manuscript preparation.
 
-A reproducible, independently audited deep-learning benchmark and codebase (**EXP-401** and **EXP-402**) for predicting HIV-1 phenotypic drug resistance across **18 antiretrovirals** (`8` Protease Inhibitors, `6` NRTIs, `4` NNRTIs) using frozen per-residue **ESM-2 (650M)** representations, a shared Protease/Reverse-Transcriptase encoder, hierarchical drug-class conditioning, rarity-modulated cross-attention, and strict sequence-disjoint cross-validation with cluster-bootstrap inference.
+A reproducible, internally validated deep-learning benchmark and codebase (**EXP-401** and **EXP-402**) for predicting HIV-1 phenotypic drug resistance across **18 antiretrovirals** (`8` Protease Inhibitors, `6` NRTIs, `4` NNRTIs) using frozen per-residue **ESM-2 (650M)** representations, a shared Protease/Reverse-Transcriptase encoder, hierarchical drug-class conditioning, rarity-modulated cross-attention, and strict sequence-disjoint cross-validation with cluster-bootstrap inference.
 
 ---
 
@@ -14,7 +14,7 @@ A reproducible, independently audited deep-learning benchmark and codebase (**EX
 
 Standard Stanford HIV Drug Resistance Database (HIVDB) assay panels are sparse under two distinct denominators: across the full theoretical $5{,}846 \times 18 = 105{,}228$ cross-panel matrix, `28,164` entries (`26.76%`) have measured fold-change ($\text{FC} \ge 3.0$) labels (reflecting that each isolate is assayed only against its own `PI`, `NRTI`, or `NNRTI` panel); within the `35,156` panel-eligible sequence-drug slots (`16,688` PI + `10,284` NRTI + `8,184` NNRTI), coverage is `80.1%` (`79.9%` PI, `95.2%` NRTI, `61.4%` NNRTI). Training `18` isolated per-drug neural models (`M01_Matched`, `28.06M` parameters across `720` checkpoints) starves low-sample drugs such as **RPV** ($n=302$), **ETR** ($n=914$), **TDF** ($n=1{,}416$), and **DDI** ($n=1{,}696$).
 
-This repository presents two audited multi-drug configurations evaluated on the exact same unified splits and matched baselines:
+This repository presents two multi-drug configurations evaluated on the exact same unified splits and matched baselines:
 
 1. **`EXP401_Joint` (`EXP-401`, `1,915,011` params, `40` checkpoints across Track B + Track A):** Replaces 18 isolated models with a joint `SharedSequenceEncoder`, hierarchical class/drug query embeddings, training-only inverse-frequency rarity cross-attention ($\gamma$), adaptive context gate, and masked multi-task BCE + $\log_{10}(\text{FC})$ heads.
 2. **`EXP402_MHA_MeanMax` (`EXP-402` Stage 7, `2,112,646` params, `15` Track B checkpoints):** Extends `EXP401_Joint` on Track B (`5` seeds × `3` folds) with **4-head rarity-modulated drug cross-attention** ($\gamma_{\text{init}} = (0.0, 0.25, 0.5, 1.0)$) and **masked hybrid Mean+Max global pooling**, evaluated alongside post-hoc training-only **rare-mutation stratification** and **residue-level cross-attention analysis**.
