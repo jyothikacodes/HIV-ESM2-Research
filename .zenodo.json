@@ -3,7 +3,7 @@
   "description": "Reproducible, sequence-disjoint deep-learning benchmark (EXP-401 and EXP-402) using frozen ESM-2 (650M) embeddings, a shared Protease/Reverse-Transcriptase encoder, hierarchical class/drug conditioning, rarity-modulated cross-attention, and cluster-bootstrap inference across 18 HIV-1 antiretrovirals.",
   "upload_type": "software",
   "license": "MIT",
-  "version": "3.1.1",
+  "version": "3.1.2",
   "creators": [
     {
       "name": "A P, Jyothika",
@@ -12,6 +12,10 @@
     {
       "name": "Srija, Divya",
       "affiliation": "Department of Bioinformatics, Amity University, Noida, Uttar Pradesh, India"
+    },
+    {
+      "name": "Dasari, Chandra Mohan",
+      "affiliation": "Department of Computer Science, Indian Institute of Information Technology, Design and Manufacturing (IIITDM) Kurnool, Kurnool, Andhra Pradesh, India"
     }
   ],
   "keywords": [

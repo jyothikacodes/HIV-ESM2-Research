@@ -6,8 +6,8 @@
 HIV-ESM2-Research/
 ├── README.md                              # Primary entry point & summary of verified findings
 ├── LICENSE                                # MIT License (Hayden Farquhar & Jyothika A P, Divya Srija)
-├── CITATION.cff                           # Machine-readable software & research metadata (v3.1.1)
-├── requirements.txt                       # Core evaluation & modeling stack (v3.1.1)
+├── CITATION.cff                           # Machine-readable software & research metadata (v3.1.2)
+├── requirements.txt                       # Core evaluation & modeling stack (v3.1.2)
 ├── configs/
 │   ├── exp401_config.json                 # Canonical EXP-401 hyperparameters & split definitions
 │   ├── exp402_c1_config.json              # Canonical EXP-402 Stage 7 C1 configuration
@@ -17,7 +17,7 @@ HIV-ESM2-Research/
 │   └── derived/
 │       └── exp401_split_verification_summary.json
 ├── src/
-│   ├── __init__.py                        # Package metadata (v3.1.1)
+│   ├── __init__.py                        # Package metadata (v3.1.2)
 │   ├── preprocessing/                     # Cleaned reference HIVDB alignment & panel preprocessing
 │   ├── data/
 │   │   └── joint_dataset.py               # JointMultidrugDataset, train-only mutation freq & rarity weights

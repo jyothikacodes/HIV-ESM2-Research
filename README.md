@@ -1,12 +1,14 @@
 # HIV-ESM2-Research: Joint Multi-Drug Protein Language Modeling for HIV-1 Drug Resistance
 
-**Authors:** **Jyothika A P**<sup>1</sup> and **Divya Srija**<sup>2</sup>
+**Authors:** **Jyothika A P**<sup>1</sup>, **Divya Srija**<sup>2</sup> and **Chandra Mohan Dasari**<sup>3,\*</sup>
 
 - <sup>1</sup> Department of Computer Science and Engineering, Indian Institute of Information Technology Kottayam (IIIT Kottayam), Kottayam, Kerala, India — [`jyothikapratheep@gmail.com`](mailto:jyothikapratheep@gmail.com)
 - <sup>2</sup> Department of Bioinformatics, Amity University, Noida, Uttar Pradesh, India — [`divyasrija160105@gmail.com`](mailto:divyasrija160105@gmail.com)
-- **Contributions:** Jyothika A P completed the major part of the implementation; Divya Srija completed the major part of the manuscript preparation.
+- <sup>3</sup> Department of Computer Science, Indian Institute of Information Technology, Design and Manufacturing (IIITDM) Kurnool, Kurnool, Andhra Pradesh, India
+- <sup>\*</sup> Corresponding author (contact details supplied at manuscript submission).
+- **Contributions:** Jyothika A P completed the major part of the implementation; Divya Srija completed the major part of the manuscript preparation; Chandra Mohan Dasari provided supervision, methodological guidance, and critical revision of the manuscript.
 
-A reproducible, independently audited deep-learning benchmark and codebase (**EXP-401** and **EXP-402**) for predicting HIV-1 phenotypic drug resistance across **18 antiretrovirals** (`8` Protease Inhibitors, `6` NRTIs, `4` NNRTIs) using frozen per-residue **ESM-2 (650M)** representations, a shared Protease/Reverse-Transcriptase encoder, hierarchical drug-class conditioning, rarity-modulated cross-attention, and strict sequence-disjoint cross-validation with cluster-bootstrap inference.
+A reproducible, internally validated deep-learning benchmark and codebase (**EXP-401** and **EXP-402**) for predicting HIV-1 phenotypic drug resistance across **18 antiretrovirals** (`8` Protease Inhibitors, `6` NRTIs, `4` NNRTIs) using frozen per-residue **ESM-2 (650M)** representations, a shared Protease/Reverse-Transcriptase encoder, hierarchical drug-class conditioning, rarity-modulated cross-attention, and strict sequence-disjoint cross-validation with cluster-bootstrap inference.
 
 ---
 
@@ -14,7 +16,7 @@ A reproducible, independently audited deep-learning benchmark and codebase (**EX
 
 Standard Stanford HIV Drug Resistance Database (HIVDB) assay panels are sparse under two distinct denominators: across the full theoretical $5{,}846 \times 18 = 105{,}228$ cross-panel matrix, `28,164` entries (`26.76%`) have measured fold-change ($\text{FC} \ge 3.0$) labels (reflecting that each isolate is assayed only against its own `PI`, `NRTI`, or `NNRTI` panel); within the `35,156` panel-eligible sequence-drug slots (`16,688` PI + `10,284` NRTI + `8,184` NNRTI), coverage is `80.1%` (`79.9%` PI, `95.2%` NRTI, `61.4%` NNRTI). Training `18` isolated per-drug neural models (`M01_Matched`, `28.06M` parameters across `720` checkpoints) starves low-sample drugs such as **RPV** ($n=302$), **ETR** ($n=914$), **TDF** ($n=1{,}416$), and **DDI** ($n=1{,}696$).
 
-This repository presents two audited multi-drug configurations evaluated on the exact same unified splits and matched baselines:
+This repository presents two multi-drug configurations evaluated on the exact same unified splits and matched baselines:
 
 1. **`EXP401_Joint` (`EXP-401`, `1,915,011` params, `40` checkpoints across Track B + Track A):** Replaces 18 isolated models with a joint `SharedSequenceEncoder`, hierarchical class/drug query embeddings, training-only inverse-frequency rarity cross-attention ($\gamma$), adaptive context gate, and masked multi-task BCE + $\log_{10}(\text{FC})$ heads.
 2. **`EXP402_MHA_MeanMax` (`EXP-402` Stage 7, `2,112,646` params, `15` Track B checkpoints):** Extends `EXP401_Joint` on Track B (`5` seeds × `3` folds) with **4-head rarity-modulated drug cross-attention** ($\gamma_{\text{init}} = (0.0, 0.25, 0.5, 1.0)$) and **masked hybrid Mean+Max global pooling**, evaluated alongside post-hoc training-only **rare-mutation stratification** and **residue-level cross-attention analysis**.
@@ -119,4 +121,4 @@ Extracting eval-mode held-out cross-attention across all 15 checkpoints per mode
 ## 7. Citation, License & Limitations
 
 - See [`docs/limitations.md`](docs/limitations.md) for full cohort, ensemble significance, attention-causality, and subtype scope caveats.
-- Cite via [`CITATION.cff`](CITATION.cff) and [`docs/REFERENCES.md`](docs/REFERENCES.md) (`Jyothika A P and Divya Srija`, MIT License; current tagged code version `v3.1.1`, latest published GitHub release `v3.1.0`, preserving upstream attribution to [Hayden Farquhar (2026)](https://doi.org/10.1093/bioinformatics/btag260), ESM-2 [Lin et al., 2023], Stanford HIVDB [Rhee et al., 2003; Shafer, 2006], and IAS–USA 2022 [Wensing et al., 2022]). Manuscript declarations and journal-submission checklist items are tracked in [`docs/MANUSCRIPT_METADATA_CHECKLIST.md`](docs/MANUSCRIPT_METADATA_CHECKLIST.md).
+- Cite via [`CITATION.cff`](CITATION.cff) and [`docs/REFERENCES.md`](docs/REFERENCES.md) (`Jyothika A P, Divya Srija and Chandra Mohan Dasari`, MIT License; current release `v3.1.2`, preserving upstream attribution to [Hayden Farquhar (2026)](https://doi.org/10.1093/bioinformatics/btag260), ESM-2 [Lin et al., 2023], Stanford HIVDB [Rhee et al., 2003; Shafer, 2006], and IAS–USA 2022 [Wensing et al., 2022]). Manuscript declarations and journal-submission checklist items are tracked in [`docs/MANUSCRIPT_METADATA_CHECKLIST.md`](docs/MANUSCRIPT_METADATA_CHECKLIST.md).

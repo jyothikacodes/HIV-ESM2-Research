@@ -1,5 +1,5 @@
 # ==============================================================================
-# HIV-ESM2-EnhancedResearch .gitignore
+# HIV-ESM2-Research .gitignore
 # Excludes restricted datasets, large embeddings, model weights, checkpoints,
 # environment artifacts, secrets, and caches.
 # ==============================================================================
@@ -127,5 +127,5 @@ temp/
 
 # Explicit whitelist of configuration and dependency files
 !requirements.txt
-!requirements-colab.txt
+!requirements-esm2.txt
 !environment.yml
