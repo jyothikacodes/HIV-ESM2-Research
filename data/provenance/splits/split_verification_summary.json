@@ -1,0 +1,1092 @@
+{
+  "embedding_audit": {
+    "PI": {
+      "n_sequences": 2086,
+      "seq_len": 99,
+      "embed_dim": 1280,
+      "dtype": "float32",
+      "all_finite": true
+    },
+    "NRTI": {
+      "n_sequences": 1714,
+      "seq_len": 240,
+      "embed_dim": 1280,
+      "dtype": "float32",
+      "all_finite": true
+    },
+    "NNRTI": {
+      "n_sequences": 2066,
+      "seq_len": 240,
+      "embed_dim": 1280,
+      "dtype": "float32",
+      "all_finite": true
+    }
+  },
+  "evaluated_samples": 5846,
+  "excluded_samples": 20,
+  "total_finite_drug_evaluations": 28164,
+  "canonical_isolate_id_with_multiple_hashes": 0,
+  "track_a_unified": {
+    "n_samples": 5846,
+    "unique_canonical_isolate_id": 4373,
+    "unique_sequence_hash_md5": 4017,
+    "isolate_ids_crossing_folds": 0,
+    "sequence_hashes_crossing_folds": 142,
+    "per_drug": {
+      "ATV": {
+        "total": 1442,
+        "pos": 767,
+        "neg": 675,
+        "min_fold_pos": 139,
+        "min_fold_neg": 126,
+        "folds": {
+          "fold_1": {
+            "n": 292,
+            "pos": 152,
+            "neg": 140
+          },
+          "fold_2": {
+            "n": 297,
+            "pos": 167,
+            "neg": 130
+          },
+          "fold_3": {
+            "n": 287,
+            "pos": 139,
+            "neg": 148
+          },
+          "fold_4": {
+            "n": 287,
+            "pos": 156,
+            "neg": 131
+          },
+          "fold_5": {
+            "n": 279,
+            "pos": 153,
+            "neg": 126
+          }
+        }
+      },
+      "DRV": {
+        "total": 948,
+        "pos": 290,
+        "neg": 658,
+        "min_fold_pos": 46,
+        "min_fold_neg": 121,
+        "folds": {
+          "fold_1": {
+            "n": 202,
+            "pos": 63,
+            "neg": 139
+          },
+          "fold_2": {
+            "n": 211,
+            "pos": 70,
+            "neg": 141
+          },
+          "fold_3": {
+            "n": 177,
+            "pos": 46,
+            "neg": 131
+          },
+          "fold_4": {
+            "n": 177,
+            "pos": 51,
+            "neg": 126
+          },
+          "fold_5": {
+            "n": 181,
+            "pos": 60,
+            "neg": 121
+          }
+        }
+      },
+      "FPV": {
+        "total": 1971,
+        "pos": 859,
+        "neg": 1112,
+        "min_fold_pos": 167,
+        "min_fold_neg": 218,
+        "folds": {
+          "fold_1": {
+            "n": 399,
+            "pos": 175,
+            "neg": 224
+          },
+          "fold_2": {
+            "n": 396,
+            "pos": 172,
+            "neg": 224
+          },
+          "fold_3": {
+            "n": 391,
+            "pos": 167,
+            "neg": 224
+          },
+          "fold_4": {
+            "n": 390,
+            "pos": 172,
+            "neg": 218
+          },
+          "fold_5": {
+            "n": 395,
+            "pos": 173,
+            "neg": 222
+          }
+        }
+      },
+      "IDV": {
+        "total": 2017,
+        "pos": 1014,
+        "neg": 1003,
+        "min_fold_pos": 188,
+        "min_fold_neg": 191,
+        "folds": {
+          "fold_1": {
+            "n": 412,
+            "pos": 199,
+            "neg": 213
+          },
+          "fold_2": {
+            "n": 402,
+            "pos": 211,
+            "neg": 191
+          },
+          "fold_3": {
+            "n": 395,
+            "pos": 188,
+            "neg": 207
+          },
+          "fold_4": {
+            "n": 401,
+            "pos": 203,
+            "neg": 198
+          },
+          "fold_5": {
+            "n": 407,
+            "pos": 213,
+            "neg": 194
+          }
+        }
+      },
+      "LPV": {
+        "total": 1739,
+        "pos": 909,
+        "neg": 830,
+        "min_fold_pos": 175,
+        "min_fold_neg": 161,
+        "folds": {
+          "fold_1": {
+            "n": 356,
+            "pos": 188,
+            "neg": 168
+          },
+          "fold_2": {
+            "n": 351,
+            "pos": 182,
+            "neg": 169
+          },
+          "fold_3": {
+            "n": 344,
+            "pos": 175,
+            "neg": 169
+          },
+          "fold_4": {
+            "n": 339,
+            "pos": 178,
+            "neg": 161
+          },
+          "fold_5": {
+            "n": 349,
+            "pos": 186,
+            "neg": 163
+          }
+        }
+      },
+      "NFV": {
+        "total": 2050,
+        "pos": 1178,
+        "neg": 872,
+        "min_fold_pos": 219,
+        "min_fold_neg": 161,
+        "folds": {
+          "fold_1": {
+            "n": 420,
+            "pos": 230,
+            "neg": 190
+          },
+          "fold_2": {
+            "n": 412,
+            "pos": 243,
+            "neg": 169
+          },
+          "fold_3": {
+            "n": 400,
+            "pos": 219,
+            "neg": 181
+          },
+          "fold_4": {
+            "n": 407,
+            "pos": 246,
+            "neg": 161
+          },
+          "fold_5": {
+            "n": 411,
+            "pos": 240,
+            "neg": 171
+          }
+        }
+      },
+      "SQV": {
+        "total": 2002,
+        "pos": 869,
+        "neg": 1133,
+        "min_fold_pos": 160,
+        "min_fold_neg": 221,
+        "folds": {
+          "fold_1": {
+            "n": 409,
+            "pos": 178,
+            "neg": 231
+          },
+          "fold_2": {
+            "n": 400,
+            "pos": 179,
+            "neg": 221
+          },
+          "fold_3": {
+            "n": 395,
+            "pos": 160,
+            "neg": 235
+          },
+          "fold_4": {
+            "n": 394,
+            "pos": 171,
+            "neg": 223
+          },
+          "fold_5": {
+            "n": 404,
+            "pos": 181,
+            "neg": 223
+          }
+        }
+      },
+      "TPV": {
+        "total": 1172,
+        "pos": 290,
+        "neg": 882,
+        "min_fold_pos": 49,
+        "min_fold_neg": 164,
+        "folds": {
+          "fold_1": {
+            "n": 247,
+            "pos": 60,
+            "neg": 187
+          },
+          "fold_2": {
+            "n": 255,
+            "pos": 62,
+            "neg": 193
+          },
+          "fold_3": {
+            "n": 222,
+            "pos": 49,
+            "neg": 173
+          },
+          "fold_4": {
+            "n": 220,
+            "pos": 55,
+            "neg": 165
+          },
+          "fold_5": {
+            "n": 228,
+            "pos": 64,
+            "neg": 164
+          }
+        }
+      },
+      "3TC": {
+        "total": 1689,
+        "pos": 1063,
+        "neg": 626,
+        "min_fold_pos": 192,
+        "min_fold_neg": 112,
+        "folds": {
+          "fold_1": {
+            "n": 335,
+            "pos": 220,
+            "neg": 115
+          },
+          "fold_2": {
+            "n": 330,
+            "pos": 192,
+            "neg": 138
+          },
+          "fold_3": {
+            "n": 345,
+            "pos": 207,
+            "neg": 138
+          },
+          "fold_4": {
+            "n": 338,
+            "pos": 226,
+            "neg": 112
+          },
+          "fold_5": {
+            "n": 341,
+            "pos": 218,
+            "neg": 123
+          }
+        }
+      },
+      "ABC": {
+        "total": 1601,
+        "pos": 855,
+        "neg": 746,
+        "min_fold_pos": 142,
+        "min_fold_neg": 133,
+        "folds": {
+          "fold_1": {
+            "n": 316,
+            "pos": 183,
+            "neg": 133
+          },
+          "fold_2": {
+            "n": 310,
+            "pos": 142,
+            "neg": 168
+          },
+          "fold_3": {
+            "n": 327,
+            "pos": 169,
+            "neg": 158
+          },
+          "fold_4": {
+            "n": 324,
+            "pos": 190,
+            "neg": 134
+          },
+          "fold_5": {
+            "n": 324,
+            "pos": 171,
+            "neg": 153
+          }
+        }
+      },
+      "AZT": {
+        "total": 1700,
+        "pos": 761,
+        "neg": 939,
+        "min_fold_pos": 143,
+        "min_fold_neg": 176,
+        "folds": {
+          "fold_1": {
+            "n": 337,
+            "pos": 161,
+            "neg": 176
+          },
+          "fold_2": {
+            "n": 332,
+            "pos": 143,
+            "neg": 189
+          },
+          "fold_3": {
+            "n": 350,
+            "pos": 157,
+            "neg": 193
+          },
+          "fold_4": {
+            "n": 338,
+            "pos": 157,
+            "neg": 181
+          },
+          "fold_5": {
+            "n": 343,
+            "pos": 143,
+            "neg": 200
+          }
+        }
+      },
+      "D4T": {
+        "total": 1693,
+        "pos": 300,
+        "neg": 1393,
+        "min_fold_pos": 55,
+        "min_fold_neg": 272,
+        "folds": {
+          "fold_1": {
+            "n": 335,
+            "pos": 55,
+            "neg": 280
+          },
+          "fold_2": {
+            "n": 330,
+            "pos": 58,
+            "neg": 272
+          },
+          "fold_3": {
+            "n": 347,
+            "pos": 66,
+            "neg": 281
+          },
+          "fold_4": {
+            "n": 340,
+            "pos": 56,
+            "neg": 284
+          },
+          "fold_5": {
+            "n": 341,
+            "pos": 65,
+            "neg": 276
+          }
+        }
+      },
+      "DDI": {
+        "total": 1696,
+        "pos": 150,
+        "neg": 1546,
+        "min_fold_pos": 22,
+        "min_fold_neg": 300,
+        "folds": {
+          "fold_1": {
+            "n": 337,
+            "pos": 22,
+            "neg": 315
+          },
+          "fold_2": {
+            "n": 330,
+            "pos": 30,
+            "neg": 300
+          },
+          "fold_3": {
+            "n": 348,
+            "pos": 31,
+            "neg": 317
+          },
+          "fold_4": {
+            "n": 340,
+            "pos": 26,
+            "neg": 314
+          },
+          "fold_5": {
+            "n": 341,
+            "pos": 41,
+            "neg": 300
+          }
+        }
+      },
+      "TDF": {
+        "total": 1416,
+        "pos": 159,
+        "neg": 1257,
+        "min_fold_pos": 27,
+        "min_fold_neg": 243,
+        "folds": {
+          "fold_1": {
+            "n": 284,
+            "pos": 30,
+            "neg": 254
+          },
+          "fold_2": {
+            "n": 283,
+            "pos": 40,
+            "neg": 243
+          },
+          "fold_3": {
+            "n": 289,
+            "pos": 32,
+            "neg": 257
+          },
+          "fold_4": {
+            "n": 280,
+            "pos": 30,
+            "neg": 250
+          },
+          "fold_5": {
+            "n": 280,
+            "pos": 27,
+            "neg": 253
+          }
+        }
+      },
+      "EFV": {
+        "total": 1963,
+        "pos": 901,
+        "neg": 1062,
+        "min_fold_pos": 159,
+        "min_fold_neg": 203,
+        "folds": {
+          "fold_1": {
+            "n": 386,
+            "pos": 176,
+            "neg": 210
+          },
+          "fold_2": {
+            "n": 391,
+            "pos": 188,
+            "neg": 203
+          },
+          "fold_3": {
+            "n": 395,
+            "pos": 188,
+            "neg": 207
+          },
+          "fold_4": {
+            "n": 401,
+            "pos": 190,
+            "neg": 211
+          },
+          "fold_5": {
+            "n": 390,
+            "pos": 159,
+            "neg": 231
+          }
+        }
+      },
+      "ETR": {
+        "total": 914,
+        "pos": 265,
+        "neg": 649,
+        "min_fold_pos": 44,
+        "min_fold_neg": 119,
+        "folds": {
+          "fold_1": {
+            "n": 186,
+            "pos": 50,
+            "neg": 136
+          },
+          "fold_2": {
+            "n": 176,
+            "pos": 53,
+            "neg": 123
+          },
+          "fold_3": {
+            "n": 192,
+            "pos": 55,
+            "neg": 137
+          },
+          "fold_4": {
+            "n": 182,
+            "pos": 63,
+            "neg": 119
+          },
+          "fold_5": {
+            "n": 178,
+            "pos": 44,
+            "neg": 134
+          }
+        }
+      },
+      "NVP": {
+        "total": 1849,
+        "pos": 943,
+        "neg": 906,
+        "min_fold_pos": 166,
+        "min_fold_neg": 171,
+        "folds": {
+          "fold_1": {
+            "n": 364,
+            "pos": 192,
+            "neg": 172
+          },
+          "fold_2": {
+            "n": 367,
+            "pos": 196,
+            "neg": 171
+          },
+          "fold_3": {
+            "n": 373,
+            "pos": 198,
+            "neg": 175
+          },
+          "fold_4": {
+            "n": 373,
+            "pos": 191,
+            "neg": 182
+          },
+          "fold_5": {
+            "n": 372,
+            "pos": 166,
+            "neg": 206
+          }
+        }
+      },
+      "RPV": {
+        "total": 302,
+        "pos": 116,
+        "neg": 186,
+        "min_fold_pos": 17,
+        "min_fold_neg": 35,
+        "folds": {
+          "fold_1": {
+            "n": 61,
+            "pos": 22,
+            "neg": 39
+          },
+          "fold_2": {
+            "n": 65,
+            "pos": 30,
+            "neg": 35
+          },
+          "fold_3": {
+            "n": 62,
+            "pos": 23,
+            "neg": 39
+          },
+          "fold_4": {
+            "n": 59,
+            "pos": 24,
+            "neg": 35
+          },
+          "fold_5": {
+            "n": 55,
+            "pos": 17,
+            "neg": 38
+          }
+        }
+      }
+    }
+  },
+  "track_b_unified": {
+    "n_samples": 5846,
+    "unique_canonical_isolate_id": 4373,
+    "unique_sequence_hash_md5": 4017,
+    "isolate_ids_crossing_folds": 0,
+    "sequence_hashes_crossing_folds": 0,
+    "per_drug": {
+      "ATV": {
+        "total": 1442,
+        "pos": 767,
+        "neg": 675,
+        "min_fold_pos": 246,
+        "min_fold_neg": 212,
+        "folds": {
+          "fold_1": {
+            "n": 478,
+            "pos": 266,
+            "neg": 212
+          },
+          "fold_2": {
+            "n": 493,
+            "pos": 255,
+            "neg": 238
+          },
+          "fold_3": {
+            "n": 471,
+            "pos": 246,
+            "neg": 225
+          }
+        }
+      },
+      "DRV": {
+        "total": 948,
+        "pos": 290,
+        "neg": 658,
+        "min_fold_pos": 94,
+        "min_fold_neg": 206,
+        "folds": {
+          "fold_1": {
+            "n": 308,
+            "pos": 102,
+            "neg": 206
+          },
+          "fold_2": {
+            "n": 335,
+            "pos": 94,
+            "neg": 241
+          },
+          "fold_3": {
+            "n": 305,
+            "pos": 94,
+            "neg": 211
+          }
+        }
+      },
+      "FPV": {
+        "total": 1971,
+        "pos": 859,
+        "neg": 1112,
+        "min_fold_pos": 276,
+        "min_fold_neg": 347,
+        "folds": {
+          "fold_1": {
+            "n": 651,
+            "pos": 304,
+            "neg": 347
+          },
+          "fold_2": {
+            "n": 680,
+            "pos": 276,
+            "neg": 404
+          },
+          "fold_3": {
+            "n": 640,
+            "pos": 279,
+            "neg": 361
+          }
+        }
+      },
+      "IDV": {
+        "total": 2017,
+        "pos": 1014,
+        "neg": 1003,
+        "min_fold_pos": 331,
+        "min_fold_neg": 322,
+        "folds": {
+          "fold_1": {
+            "n": 665,
+            "pos": 340,
+            "neg": 325
+          },
+          "fold_2": {
+            "n": 699,
+            "pos": 343,
+            "neg": 356
+          },
+          "fold_3": {
+            "n": 653,
+            "pos": 331,
+            "neg": 322
+          }
+        }
+      },
+      "LPV": {
+        "total": 1739,
+        "pos": 909,
+        "neg": 830,
+        "min_fold_pos": 296,
+        "min_fold_neg": 265,
+        "folds": {
+          "fold_1": {
+            "n": 573,
+            "pos": 308,
+            "neg": 265
+          },
+          "fold_2": {
+            "n": 596,
+            "pos": 296,
+            "neg": 300
+          },
+          "fold_3": {
+            "n": 570,
+            "pos": 305,
+            "neg": 265
+          }
+        }
+      },
+      "NFV": {
+        "total": 2050,
+        "pos": 1178,
+        "neg": 872,
+        "min_fold_pos": 369,
+        "min_fold_neg": 274,
+        "folds": {
+          "fold_1": {
+            "n": 673,
+            "pos": 399,
+            "neg": 274
+          },
+          "fold_2": {
+            "n": 709,
+            "pos": 410,
+            "neg": 299
+          },
+          "fold_3": {
+            "n": 668,
+            "pos": 369,
+            "neg": 299
+          }
+        }
+      },
+      "SQV": {
+        "total": 2002,
+        "pos": 869,
+        "neg": 1133,
+        "min_fold_pos": 276,
+        "min_fold_neg": 359,
+        "folds": {
+          "fold_1": {
+            "n": 659,
+            "pos": 300,
+            "neg": 359
+          },
+          "fold_2": {
+            "n": 693,
+            "pos": 293,
+            "neg": 400
+          },
+          "fold_3": {
+            "n": 650,
+            "pos": 276,
+            "neg": 374
+          }
+        }
+      },
+      "TPV": {
+        "total": 1172,
+        "pos": 290,
+        "neg": 882,
+        "min_fold_pos": 87,
+        "min_fold_neg": 276,
+        "folds": {
+          "fold_1": {
+            "n": 389,
+            "pos": 102,
+            "neg": 287
+          },
+          "fold_2": {
+            "n": 406,
+            "pos": 87,
+            "neg": 319
+          },
+          "fold_3": {
+            "n": 377,
+            "pos": 101,
+            "neg": 276
+          }
+        }
+      },
+      "3TC": {
+        "total": 1689,
+        "pos": 1063,
+        "neg": 626,
+        "min_fold_pos": 333,
+        "min_fold_neg": 196,
+        "folds": {
+          "fold_1": {
+            "n": 562,
+            "pos": 352,
+            "neg": 210
+          },
+          "fold_2": {
+            "n": 553,
+            "pos": 333,
+            "neg": 220
+          },
+          "fold_3": {
+            "n": 574,
+            "pos": 378,
+            "neg": 196
+          }
+        }
+      },
+      "ABC": {
+        "total": 1601,
+        "pos": 855,
+        "neg": 746,
+        "min_fold_pos": 259,
+        "min_fold_neg": 232,
+        "folds": {
+          "fold_1": {
+            "n": 543,
+            "pos": 289,
+            "neg": 254
+          },
+          "fold_2": {
+            "n": 519,
+            "pos": 259,
+            "neg": 260
+          },
+          "fold_3": {
+            "n": 539,
+            "pos": 307,
+            "neg": 232
+          }
+        }
+      },
+      "AZT": {
+        "total": 1700,
+        "pos": 761,
+        "neg": 939,
+        "min_fold_pos": 243,
+        "min_fold_neg": 303,
+        "folds": {
+          "fold_1": {
+            "n": 564,
+            "pos": 243,
+            "neg": 321
+          },
+          "fold_2": {
+            "n": 558,
+            "pos": 243,
+            "neg": 315
+          },
+          "fold_3": {
+            "n": 578,
+            "pos": 275,
+            "neg": 303
+          }
+        }
+      },
+      "D4T": {
+        "total": 1693,
+        "pos": 300,
+        "neg": 1393,
+        "min_fold_pos": 96,
+        "min_fold_neg": 457,
+        "folds": {
+          "fold_1": {
+            "n": 564,
+            "pos": 100,
+            "neg": 464
+          },
+          "fold_2": {
+            "n": 553,
+            "pos": 96,
+            "neg": 457
+          },
+          "fold_3": {
+            "n": 576,
+            "pos": 104,
+            "neg": 472
+          }
+        }
+      },
+      "DDI": {
+        "total": 1696,
+        "pos": 150,
+        "neg": 1546,
+        "min_fold_pos": 46,
+        "min_fold_neg": 508,
+        "folds": {
+          "fold_1": {
+            "n": 565,
+            "pos": 47,
+            "neg": 518
+          },
+          "fold_2": {
+            "n": 554,
+            "pos": 46,
+            "neg": 508
+          },
+          "fold_3": {
+            "n": 577,
+            "pos": 57,
+            "neg": 520
+          }
+        }
+      },
+      "TDF": {
+        "total": 1416,
+        "pos": 159,
+        "neg": 1257,
+        "min_fold_pos": 40,
+        "min_fold_neg": 412,
+        "folds": {
+          "fold_1": {
+            "n": 470,
+            "pos": 58,
+            "neg": 412
+          },
+          "fold_2": {
+            "n": 460,
+            "pos": 40,
+            "neg": 420
+          },
+          "fold_3": {
+            "n": 486,
+            "pos": 61,
+            "neg": 425
+          }
+        }
+      },
+      "EFV": {
+        "total": 1963,
+        "pos": 901,
+        "neg": 1062,
+        "min_fold_pos": 283,
+        "min_fold_neg": 351,
+        "folds": {
+          "fold_1": {
+            "n": 655,
+            "pos": 297,
+            "neg": 358
+          },
+          "fold_2": {
+            "n": 636,
+            "pos": 283,
+            "neg": 353
+          },
+          "fold_3": {
+            "n": 672,
+            "pos": 321,
+            "neg": 351
+          }
+        }
+      },
+      "ETR": {
+        "total": 914,
+        "pos": 265,
+        "neg": 649,
+        "min_fold_pos": 74,
+        "min_fold_neg": 216,
+        "folds": {
+          "fold_1": {
+            "n": 290,
+            "pos": 74,
+            "neg": 216
+          },
+          "fold_2": {
+            "n": 312,
+            "pos": 95,
+            "neg": 217
+          },
+          "fold_3": {
+            "n": 312,
+            "pos": 96,
+            "neg": 216
+          }
+        }
+      },
+      "NVP": {
+        "total": 1849,
+        "pos": 943,
+        "neg": 906,
+        "min_fold_pos": 300,
+        "min_fold_neg": 296,
+        "folds": {
+          "fold_1": {
+            "n": 612,
+            "pos": 300,
+            "neg": 312
+          },
+          "fold_2": {
+            "n": 600,
+            "pos": 304,
+            "neg": 296
+          },
+          "fold_3": {
+            "n": 637,
+            "pos": 339,
+            "neg": 298
+          }
+        }
+      },
+      "RPV": {
+        "total": 302,
+        "pos": 116,
+        "neg": 186,
+        "min_fold_pos": 31,
+        "min_fold_neg": 49,
+        "folds": {
+          "fold_1": {
+            "n": 98,
+            "pos": 31,
+            "neg": 67
+          },
+          "fold_2": {
+            "n": 115,
+            "pos": 45,
+            "neg": 70
+          },
+          "fold_3": {
+            "n": 89,
+            "pos": 40,
+            "neg": 49
+          }
+        }
+      }
+    }
+  },
+  "track_b_internal_val_all_drugs_nondegenerate": true
+}
