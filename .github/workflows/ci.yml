@@ -1,0 +1,77 @@
+name: Tier 1 verification
+
+# Tier 1 is the offline verification path described in README section 6:
+# it runs without the restricted Stanford HIVDB files and without a GPU,
+# validating the published aggregate result tables and the test suite.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tier1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+          cache: pip
+
+      - name: Install pinned environment
+        run: |
+          python -m pip install --upgrade pip
+          # CPU-only torch keeps the runner under the disk limit.
+          pip install --index-url https://download.pytorch.org/whl/cpu torch
+          pip install -r requirements-lock.txt
+          pip install -e .
+
+      - name: Confirm the scikit-learn bound that fold hashes depend on
+        run: |
+          python - <<'PY'
+          import sklearn
+          from packaging.version import Version
+          v = Version(sklearn.__version__)
+          assert v <= Version("1.7.2"), (
+              f"scikit-learn {v} exceeds 1.7.2; StratifiedGroupKFold(shuffle=True) "
+              "fold hashes in docs/reproducibility.md are not reproducible above this version"
+          )
+          print("scikit-learn", v, "OK")
+          PY
+
+      - name: Preflight and smoke checks
+        run: |
+          python scripts/exp402/run_exp402_trainer.py --preflight-check
+          python scripts/exp402/evaluate_exp402_stage7.py --smoke-test
+          python scripts/exp402/run_exp402_rare_mutation_eval.py --smoke-test
+
+      - name: Regenerate all 11 published figures from aggregate results
+        run: |
+          python scripts/exp402/generate_exp402_figures_and_validate.py
+          python scripts/analysis/generate_publication_figures.py
+
+      - name: Fail if any regenerated figure differs from the committed one
+        run: |
+          git diff --stat -- figures/
+          git diff --quiet -- figures/ || {
+            echo "::error::Regenerated figures differ from the committed figures."
+            exit 1
+          }
+
+      - name: Verify published results from archived OOF predictions
+        run: |
+          if [ -d outputs/oof_predictions ] && \
+             [ -n "$(find outputs/oof_predictions -name 'oof_*.csv' -print -quit)" ]; then
+            python scripts/verification/verify_from_oof.py
+          else
+            echo "::notice::outputs/oof_predictions/ absent - skipping Tier-2 verification."
+            echo "Fetch the Zenodo deposit (docs/DATA_AVAILABILITY.md) to enable this check."
+          fi
+
+      - name: Test suite
+        run: pytest -v tests/

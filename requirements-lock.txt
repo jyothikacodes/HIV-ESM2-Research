@@ -1,0 +1,24 @@
+# Exact versions of the environment in which the 30-test suite passes and the
+# published aggregate tables and all 11 figures verify (Tier 1, README section 6).
+# Recorded 2026-12-28 from the working environment on the authors' machine.
+#
+# Use this file to reproduce the published verification. Use requirements.txt
+# (floors) only for new development.
+#
+# scikit-learn is pinned exactly: StratifiedGroupKFold(shuffle=True) fold
+# hashes in docs/reproducibility.md do not reproduce above 1.7.2.
+
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.7.2
+biopython==1.88
+xgboost==3.2.0
+matplotlib==3.10.9
+seaborn==0.13.2
+pytest==9.2.0
+packaging
+
+# torch is intentionally not pinned here: install the build matching your
+# platform first. Verified with 2.5.1+cu121 (CUDA) and tested CPU-only in CI.
+# torch==2.5.1
