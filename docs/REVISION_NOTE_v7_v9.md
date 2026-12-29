@@ -1,9 +1,9 @@
-# Revision note — v7/v8 (artifact recovery, verification, rounding corrections)
+# Revision note — v7 to v9 (artifact recovery, verification, corrections, sensitivity)
 
 Companion to [`REVISION_NOTE_v6.md`](REVISION_NOTE_v6.md). v6 changed the framing.
 **v7** corrected the manuscript's claims about what evidence exists. **v8** applied the
-three rounding corrections below, on explicit instruction, and is the submission
-candidate.
+rounding corrections below. **v9** records the sensitivity analysis of the headline
+correlation and is the submission candidate.
 
 ## 1. What happened
 
@@ -99,7 +99,43 @@ those introduced below. 7 images, 7 embedded fonts and 8 tables preserved.
 4. **Data availability** — rewritten around the deposit.
 5. **Code availability** — notes the archived code version.
 
-## 5. Things to double-check
+## 5. Sensitivity of the headline correlation — the important finding
+
+Run `python scripts/analysis/rarity_correlation_sensitivity.py`. Results are written to
+`results/statistics/RARITY_CORRELATION_SENSITIVITY.csv`.
+
+**What holds up.** The baseline correlation is confirmed by two independent routes:
+Kendall's τ = −0.43 (p = 0.012) and a 20,000-shuffle permutation test (p = 0.018, against
+the parametric 0.0177). Leave-one-out is reassuring: dropping any single drug leaves ρ
+negative in **18 of 18** recomputations, ranging −0.47 to −0.72, nominally significant in
+**15 of 18**. The contrast against total label count is sharper than the headline numbers
+suggest — that correlation is nominally significant in only **1 of 18** leave-one-out
+folds. No single drug drives the result.
+
+**What does not hold up.** Removing RPV, DDI and TDF *together* leaves **ρ = −0.22,
+p = 0.42** across the remaining 15 drugs. The correlation does not survive deletion of the
+scarce tail.
+
+**What this means.** It is not a continuous rarity gradient. Among the 15 drugs with more
+than ~200 resistant labels there is no detectable relationship between resistant-label
+count and gain. The effect is a **threshold**, concentrated below roughly 200 resistant
+labels — which is exactly what the paper's own descriptive statement already said (three
+drugs under 200 gain 0.026–0.038; eleven over 700 lie within ±0.007). The rank correlation
+across all 18 was the weaker way of expressing it, and it implied a gradualness the data do
+not support.
+
+**Handled in v9, not hidden.** §6.4 now states the leave-one-out range, the drop-three
+result, τ and the permutation p, and says plainly that the pattern is better read as a
+threshold than a gradient. Limitation (9) carries the same caveat and adds that these data
+do not identify where the threshold sits. The Abstract needed no change: it already leads
+with the threshold description rather than the correlation.
+
+This is the single most likely reviewer objection to the reframing, and it is now answered
+in the paper by the authors rather than discovered by a referee. **If you disagree with
+this framing, §6.4 and limitation (9) are the only two paragraphs to revert** — v8 is the
+version without them.
+
+## 6. Things to double-check
 
 1. **`10.5281/zenodo.XXXXXXX` appears four times and is a placeholder.** This is the
    one blocking item before submission. Replace it after publishing the deposit — front
@@ -126,8 +162,7 @@ those introduced below. 7 images, 7 embedded fonts and 8 tables preserved.
 6. **Two 12 GB predecessor workspaces were deliberately excluded.** They hold the
    `exp302`/`exp304` single-seed predecessor campaign that §5.5 excludes, and the two are
    near-duplicates differing only in `.git` internals. Nothing from them is deposited.
-7. **Still unaddressed from the v6 note:** ρ = −0.5514 rests on k = 18, and RPV/DDI/TDF are
-   simultaneously the three scarcest drugs and the three largest gains. A leave-one-out or
-   drop-three sensitivity check on ρ remains the cheapest way to pre-empt the most likely
-   objection to the new framing. Not run here, since that would generate a new numerical
-   result.
+7. **The v6 note's open item is now closed** — the leave-one-out and drop-three checks
+   were run, and Section 5 above reports what they found. This is the one place where the
+   new evidence qualifies rather than strengthens the paper's claim; read that section
+   before submitting.
