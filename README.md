@@ -111,7 +111,12 @@ Extracting eval-mode held-out cross-attention across all 15 checkpoints per mode
   python scripts/analysis/generate_publication_figures.py
   pytest -v tests/
   ```
-- **Tier 2 (Full Retraining / Checkpoint Attention Extraction):** Raw Stanford HIVDB files, derived isolate-level metadata (`sample_rarity_annotations.csv`), `~16–20 GB` stacked ESM-2 `.npy` tensors, `.pt` checkpoints, and OOF `.csv` files are **excluded** per data-restriction and Git size policies ([`docs/DATA_AVAILABILITY.md`](docs/DATA_AVAILABILITY.md)). Full fresh-clone Tier-2 reproduction requires GPU training (`>= 4 GB` VRAM; H100 MIG peak `676.12 MiB` for EXP-402); fresh-clone Tier-2 end-to-end execution has **not** been independently run in a separate clean checkout ([`docs/reproducibility.md`](docs/reproducibility.md)).
+- **Tier 1.5 (Verification from Archived Predictions — no GPU):** The per-isolate out-of-fold predictions and the `820` trained checkpoints behind every published number are archived as a Zenodo deposit (see [`docs/DATA_AVAILABILITY.md`](docs/DATA_AVAILABILITY.md)). With the predictions placed under `outputs/oof_predictions/`, one command re-derives the headline results from the raw per-isolate probabilities rather than trusting the aggregate CSVs:
+  ```bash
+  python scripts/verification/verify_from_oof.py
+  ```
+  It checks SHA-256 integrity against the sidecars written at training time, re-derives each track's split digest from the fold manifests committed under [`data/provenance/splits/`](data/provenance/splits/), recomputes all `62` published macro AUROC values (largest observed deviation `5e-6`), and recomputes the two Spearman correlations of Section 6.4. It exits non-zero on any failure.
+- **Tier 2 (Full Retraining / Checkpoint Attention Extraction):** Raw Stanford HIVDB files, derived isolate-level metadata (`sample_rarity_annotations.csv`) and the `~16–20 GB` of stacked ESM-2 `.npy` tensors are **excluded** per data-restriction and Git size policies ([`docs/DATA_AVAILABILITY.md`](docs/DATA_AVAILABILITY.md)); the embeddings and model-input arrays were not retained and are regenerable only by re-running preprocessing. Full fresh-clone Tier-2 reproduction requires GPU training (`>= 4 GB` VRAM; H100 MIG peak `676.12 MiB` for EXP-402); fresh-clone Tier-2 end-to-end execution has **not** been independently run in a separate clean checkout ([`docs/reproducibility.md`](docs/reproducibility.md)).
 - **Stanford HIVDB Data Access:** Researchers must download the required `PI`, `NRTI`, and `NNRTI` genotype-phenotype datasets separately from the official Stanford HIVDB dataset page (<https://hivdb.stanford.edu/pages/genopheno.dataset.html>); see [`data/README.md`](data/README.md) for download and placement instructions.
 
 ---
