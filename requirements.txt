@@ -1,9 +1,13 @@
-# Core scientific computing & evaluation stack (v3.1.0: EXP-401 & EXP-402)
+# Core scientific computing & evaluation stack (v3.1.2: EXP-401 & EXP-402)
 numpy>=1.24,<3.0
 pandas>=2.0
 scipy>=1.11
-scikit-learn>=1.3,<=1.7.2  # upper bound is load-bearing: fold hashes (docs/reproducibility.md)
+# Pinned exactly: StratifiedGroupKFold(shuffle=True) fold assignment changes
+# across scikit-learn releases, so the Track A/B split hashes are only
+# reproducible at 1.7.2 (the version recorded in results/exp402 provenance).
+scikit-learn==1.7.2
 biopython>=1.81
+tqdm>=4.65
 
 # Deep learning & gradient boosted baselines
 torch>=2.1

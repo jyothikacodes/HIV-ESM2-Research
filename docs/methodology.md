@@ -40,7 +40,7 @@ with $\epsilon = 10^{-6}$ and non-reference mutation indicator $m_{i,p} \in \{0,
 
 ## 5. Masked Multi-Task Objective & Training Protocol
 
-Each panel only carries fold-change (FC) measurements for drugs tested on that panel (`28,164` finite labels out of $5{,}846 \times 18 = 105{,}228$ slots; sparsity $= 73.23\%$). The masked multi-task loss (`masked_multitask_loss`) averages uniformly across **observed tasks per batch** while guaranteeing **exact zero gradients on unobserved entries**:
+Each panel only carries fold-change (FC) measurements for drugs tested on that panel (`28,164` finite labels out of $5{,}846 \times 18 = 105{,}228$ cross-panel slots, i.e., `26.76%` observed / `73.24%` sparse; within the `35,156` panel-eligible slots, coverage is `80.1%`). The masked multi-task loss (`masked_multitask_loss`) averages uniformly across **observed tasks per batch** while guaranteeing **exact zero gradients on unobserved entries**:
 
 $$\mathcal{L} = \frac{1}{|D_{\text{active}}|}\sum_{d \in D_{\text{active}}} \text{BCEWithLogits}_d + 0.5 \cdot \frac{1}{|D_{\text{active}}|}\sum_{d \in D_{\text{active}}} \text{SmoothL1}_{\beta=0.5}\!\left(\hat{y}^{\log_{10}\text{FC}}_d, \log_{10}(\max(\text{FC}_d, 0.01))\right)$$
 

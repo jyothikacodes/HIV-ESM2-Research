@@ -4,7 +4,7 @@ This document tracks the chronological progression of the repository across rele
 
 | Phase / Version | Scope | Split Protocol | Key Verified Findings | Scientific Status |
 | --- | --- | --- | --- | --- |
-| **`v1.0`–`v2.2.0` (Historical)** | Pooled ESM-2 vs biological logistic baseline | Per-drug stratified 5-fold CV | Biological logistic baseline (`0.9466`) outperformed pooled ESM-2 (`0.9430`/`0.9411`) | **Archived** in [`results/historical/`](../results/historical/) |
+| **`v1.0`–`v2.2.0` (Historical)** | Archived pre-EXP-401 18-drug tables & 3-drug baseline (`ATV`, `TDF`, `EFV`) | Per-drug stratified 5-fold CV | Archived 18-drug tables lack generating scripts/OOF arrays and are excluded from quantitative claims; 3-drug ungrouped baseline retained for provenance only | **Archived** in [`results/historical/`](../results/historical/) |
 | **Phase 5.1 / 5.3 (Legacy)** | Early 9-drug / non-unified splits | Random / non-unified | Cross-isolate & sequence leakage detected | **Deprecated & Excluded** |
 | **EXP-401 (`v3.0.0`, Track B + Track A)** | `EXP401_Joint` (`1.915M`), `JointSharedNoDrugControl`, `M01`, `M07`, `M06Max` (`40` joint ckpts; `5,846` panels, `28,164` labels) | **Track B** (3-fold seq-disjoint, $K=4{,}017$) & **Track A** (5-fold iso-disjoint, $K=4{,}373$); 5 seeds | Track B 5-Seed Mean `0.95319 ± 0.00245`, Ensemble `0.96129`; beats all 4 matched comparators ($p_{\text{Holm}} \le 0.0034$) | **Completed & Frozen Primary Benchmark** |
 | **EXP-402 Stage 6 Pilot (`v3.0.0` note)** | `EXP402MHAMeanMax` (`2.113M` params) | Track B `seed=42` ONLY | Seed-42 Track B macro AUROC `0.95860` vs `0.95521` ($\Delta=+0.00339$) | **Archived Pilot** in [`results/exploratory_exp402/`](../results/exploratory_exp402/) (preserved for provenance) |

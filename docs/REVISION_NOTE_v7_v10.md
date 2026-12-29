@@ -43,7 +43,11 @@ Run `python scripts/verification/verify_from_oof.py`. Current result: **PASS**, 
    committed manifests, that Track B has **zero** sequence-hash crossings and **zero**
    isolate crossings, over 5,846 panels / 4,017 sequences / 4,373 isolates.
 
-`config_sha256` also matches `experiment_config.json` byte-for-byte.
+The EXP-401 `config_sha256` recorded in the archived run summaries also matches the
+deposit's `experiment_config.json` byte-for-byte. This is specific to EXP-401 and does
+not bear on the separate EXP-402 `config_sha256` gap documented in
+`docs/reproducibility.md`, which concerns `configs/exp402_c1_config.json` and remains
+unresolved.
 
 ## 3. Three rounding corrections — applied in v8
 
@@ -148,8 +152,9 @@ version without them.
    values, so excluding the master table alone does not avoid the question.
 3. **`experiment_config.json` and `exp402_c1_config.json` contain absolute home-directory
    paths** (`/home/<user>/...`), which reveal the account name. They are in the deposit,
-   not the repo. Scrubbing them would break the `config_sha256` match, so either publish
-   as-is or publish a scrubbed copy *alongside* the original and say which is which.
+   not the repo. Scrubbing them would break the EXP-401 `config_sha256` match, so either
+   publish as-is or publish a scrubbed copy *alongside* the original and say which is
+   which.
 4. **`tests/test_repo_integrity.py` was scoped, not weakened.** It previously scanned the
    whole filesystem for `oof_*_seed*.csv`, which fails the moment anyone follows
    `DATA_AVAILABILITY.md` and unpacks the deposit into `outputs/`. It now skips the five
