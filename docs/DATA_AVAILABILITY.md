@@ -16,13 +16,37 @@ published number are archived as a Zenodo deposit: **DOI `10.5281/zenodo.XXXXXXX
 | Component | Contents | Compressed |
 |---|---|---|
 | `oof_predictions/` | 59 OOF CSVs (gzipped) with `.meta.json` provenance sidecars — all 6 models x 5 seeds x 2 tracks, plus 5-seed ensembles and the stage-1/stage-6 pilots. Each full file holds all 28,164 labelled panel-drug pairs. | ~98 MB |
-| `splits/` | `master_sample_table.csv`, `track_a_unified_folds.csv`, `track_b_unified_folds.csv`, `excluded_samples.csv`, `split_verification_summary.json`, `experiment_config.json`, `exp402_c1_config.json` | ~1.4 MB |
+| `splits/` | `master_sample_table.csv` (without the eighteen `fc_*` columns, see below), `track_a_unified_folds.csv`, `track_b_unified_folds.csv`, `excluded_samples.csv`, `split_verification_summary.json`, `experiment_config.json`, `exp402_c1_config.json` | ~1.4 MB |
 | `checkpoints/` | 820 trained checkpoints as two tar archives (802 for EXP-401 and the matched comparators, 18 for EXP-402) | ~4.9 GB |
 
 The fold manifests and run configurations are **also committed** to this repository under
 [`data/provenance/splits/`](../data/provenance/splits/), so the split digest can be
-re-derived without downloading the deposit. `master_sample_table.csv` is not committed
-because it republishes HIVDB fold-change values; it ships with the deposit instead.
+re-derived without downloading the deposit. `master_sample_table.csv` is not committed;
+it ships with the deposit instead.
+
+### Withheld: Stanford HIVDB fold-change values
+
+The Stanford HIV Drug Resistance Database states no terms for redistributing its
+genotype-phenotype datasets, and its pages carry an all-rights-reserved notice, so the
+deposit **withholds the fold-change values taken from them**: the `fc_true` column of
+every prediction file, and the eighteen `fc_*` columns of `master_sample_table.csv`.
+Everything else is deposited as produced.
+
+Nothing in the published analysis depends on those values. Neither
+[`scripts/verification/verify_from_oof.py`](../scripts/verification/verify_from_oof.py)
+nor [`scripts/analysis/rarity_correlation_sensitivity.py`](../scripts/analysis/rarity_correlation_sensitivity.py)
+reads `fc_true` or any `fc_*` column; both work from the binary resistance `label`
+(fold change >= 3.0, applied at preprocessing) and the model's predicted probability.
+Every published macro AUROC, both Spearman correlations and the whole split digest chain
+reproduce from the withheld-column deposit exactly as they do from the unstripped files —
+confirmed by running the verifier against it.
+
+To restore the values, download the PI/NRTI/NNRTI datasets from the HIVDB portal (Section
+3 below) and join on `seq_id`, which is HIVDB's own identifier and is retained throughout.
+
+[`data/provenance/oof_manifest.tsv`](../data/provenance/oof_manifest.tsv) carries both
+digests per file — `sha256` as written by training, `sha256_deposited` as published — so
+the chain from training run to deposited file is auditable in either direction.
 
 ### Verifying the deposit
 
@@ -34,8 +58,11 @@ python scripts/verification/verify_from_oof.py
 
 This performs four checks and exits non-zero if any fails:
 
-1. **Integrity** — every OOF CSV matches the SHA-256 digest recorded in its sidecar at
-   write time (57 of 59 files carry one; the two stage-1 pilots predate the convention).
+1. **Integrity** — every OOF CSV matches a SHA-256 digest recorded in its sidecar (57 of
+   59 files carry one; the two stage-1 pilots predate the convention). Sidecars record
+   `oof_sha256`, the digest of the file as written by training, and — for the deposited
+   copies — `oof_sha256_deposited`, the digest after the withheld HIVDB column is
+   removed. Either form verifies, and the script reports which it matched.
 2. **Split chain** — the `split_sha256` in every sidecar is recomputed from the committed
    fold manifests as `SHA256(track || sha256(master_sample_table) || sha256(track_folds))`,
    and all models within a track are confirmed to share one digest.

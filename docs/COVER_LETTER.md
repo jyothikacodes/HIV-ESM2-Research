@@ -12,7 +12,7 @@ a few minutes without a GPU, which is unusual in this literature.
 
 ---
 
-[Date]
+2 January 2027
 
 The Editors
 *BMC Bioinformatics*
@@ -78,4 +78,7 @@ interpretation and in protein language models if that would help.
 
 Yours sincerely,
 
-[Corresponding author, on behalf of all authors]
+Dr. Chandra Mohan Dasari
+Assistant Professor (Grade-I), Department of Computer Science
+Indian Institute of Information Technology, Design and Manufacturing (IIITDM) Kurnool
+on behalf of all authors

@@ -5,7 +5,9 @@ stored out-of-fold (OOF) prediction files, without re-running training.
 
 Checks, in order:
 
-  1. INTEGRITY   every OOF CSV matches the SHA256 recorded in its .meta.json sidecar.
+  1. INTEGRITY   every OOF CSV matches a SHA256 recorded in its .meta.json sidecar
+                 (`oof_sha256` as written by training, or `oof_sha256_deposited`
+                 for the Zenodo copies, which withhold the HIVDB `fc_true` column).
   2. SPLITS      the split digest recorded in every sidecar is recomputed from the
                  split manifests committed under data/provenance/splits/, closing the
                  chain from fold definition to published number, and all models within
@@ -111,23 +113,36 @@ def main() -> int:
     print("=" * 74)
     print("1. INTEGRITY  (recorded SHA256 vs file on disk)")
     print("=" * 74)
-    n_ok = n_nometa = 0
+    n_ok = n_nometa = n_stripped = 0
     for path in files:
         meta_path = path.with_suffix(".csv.meta.json")
         if not meta_path.exists():
             n_nometa += 1
             continue
         meta = json.loads(meta_path.read_text())
-        recorded = meta.get("oof_sha256")
-        if recorded is None:
+        # `oof_sha256` is the digest of the file as written by training. The Zenodo
+        # deposit withholds the Stanford HIVDB fold-change column `fc_true`, whose
+        # redistribution terms are unstated, so deposited files carry a second digest
+        # in `oof_sha256_deposited`. Either form verifies; the analysis reads neither
+        # `fc_true` nor any `fc_*` column.
+        as_trained = meta.get("oof_sha256")
+        as_deposited = meta.get("oof_sha256_deposited")
+        if as_trained is None and as_deposited is None:
             n_nometa += 1
-        elif recorded == sha256(path):
+            continue
+        actual = sha256(path)
+        if as_trained is not None and actual == as_trained:
             n_ok += 1
+        elif as_deposited is not None and actual == as_deposited:
+            n_ok += 1
+            n_stripped += 1
         else:
             failures.append(f"checksum mismatch: {path.name}")
             print(f"  MISMATCH  {path.name}")
     print(f"  {n_ok} verified, {n_nometa} without a recorded digest, "
           f"{len(failures)} mismatched")
+    if n_stripped:
+        print(f"  ({n_stripped} matched the deposited digest, i.e. without fc_true)")
 
     # ---------------------------------------------------------------- 2. splits
     print()

@@ -275,3 +275,56 @@ present and referenced, all 30 references cited at least once with none cited ab
 and no leftover TODO/TBD text. The only placeholder left anywhere is the Zenodo DOI.
 
 **v11 is the submission candidate.** v10 joins v5–v9 as an untracked local draft.
+
+## 9. v12 — the deposit rebuilt without HIVDB values, and two declarations
+
+### 9.1 Withheld-column deposit
+
+The Stanford HIVDB pages state no terms for redistributing the genotype-phenotype
+datasets and carry an all-rights-reserved notice, so the deposit was rebuilt without the
+fold-change values taken from them: `fc_true` in all 59 prediction files, and the
+eighteen `fc_*` columns of `master_sample_table.csv`. 127 files, 4.9 GB, checkpoints
+hardlinked rather than copied. The original deposit is kept on disk unchanged, so the
+values can be restored in minutes if HIVDB grants permission.
+
+**It costs nothing.** The verifier was run against the rebuilt deposit end to end:
+57 of 57 integrity checks pass against the deposited digest, both split digest chains
+close, every published macro AUROC recomputes with a largest deviation of 5 x 10^-6, and
+both Spearman correlations match. Neither verification script ever read `fc_true`.
+
+Each sidecar keeps its training-time `oof_sha256` and gains `oof_sha256_deposited` plus
+`deposited_columns_removed`. `data/provenance/oof_manifest.tsv` gains a
+`sha256_deposited` column carrying the same digests, so the chain from training run to
+deposited file is auditable in both directions.
+`scripts/verification/verify_from_oof.py` now accepts either digest and reports which it
+matched. `docs/DATA_AVAILABILITY.md` states the policy.
+
+One incidental finding while keying the manifest: `oof_EXP402_MHA_MeanMax_track_b_seed42.csv`
+appears in both `exp402_stage6_pilot` and `exp402_stage7_full` and the two copies are
+**byte-identical**. Stage 7 reused the Stage 6 pilot's seed-42 Track B run rather than
+retraining it. That is consistent with what Section 6.7 already says - the five-seed run
+tests a hypothesis chosen from that pilot and is not a confirmatory replication of it -
+but it is worth knowing that the seed-42 contribution to the five-seed mean *is* the
+selection run.
+
+### 9.2 Two declaration edits in the manuscript
+
+**Data availability** now states that the HIVDB fold-change values are withheld, how to
+restore them, and that no published result depends on them.
+
+**Acknowledgements** now carries an AI-assistance disclosure. Springer Nature editorial
+policy requires that use of a large language model in preparing a submission be
+documented; BMC Bioinformatics follows that policy, and a large language model was used
+here for manuscript revision, code review, the verification scripts and Figure 1. The
+sentence names the tool, scopes what it was used for, and states that the authors
+reviewed everything and take responsibility - which is the form the policy asks for.
+
+**Read this sentence and confirm it describes what you are willing to declare.** It is
+the one edit in v12 that is a statement about the authors rather than about the work, and
+it is yours to own or amend. Removing it is a single deletion in the Declarations.
+
+Neither edit changes a number: a number-frequency diff of v11 against v12 shows nothing
+lost and nothing gained. 7 images, 7 fonts, 8 tables, 202 paragraphs preserved.
+
+**v12 is the submission candidate.** v11 joins v5-v10 as an untracked local draft.
+
