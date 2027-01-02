@@ -8,10 +8,30 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 LINK_RE = re.compile(r"\[[^\]]+\]\(([^)#?\s]+)(?:#[^)]*)?\)")
 
 
+# Directories that .gitignore excludes wholesale. Files here can never reach a
+# commit, and outputs/oof_predictions/ is the documented place to unpack the
+# Zenodo prediction deposit (docs/DATA_AVAILABILITY.md), so hygiene checks that
+# target *committable* content must not look inside them.
+IGNORED_ROOTS = (
+    "outputs",
+    "data/raw",
+    "data/processed",
+    "data/embeddings",
+    "data/splits",
+)
+
+
+def _is_ignored(path):
+    rel = path.relative_to(REPO_ROOT).as_posix()
+    return any(rel == root or rel.startswith(root + "/") for root in IGNORED_ROOTS)
+
+
 def _iter_repo_text_files():
     for ext in ("*.py", "*.md", "*.json", "*.yml", "*.yaml", "*.cff", "*.txt"):
         for p in REPO_ROOT.rglob(ext):
             if ".git" in p.parts or "__pycache__" in p.parts or ".pytest_cache" in p.parts:
+                continue
+            if _is_ignored(p):
                 continue
             yield p
 
@@ -28,8 +48,10 @@ def test_no_hardcoded_machine_paths_or_raw_artifacts():
             assert needle not in txt, f"Forbidden workspace string {needle!r} in {p.relative_to(REPO_ROOT)}"
 
     for bad_suffix in ("*.pt", "*.pth", "*.npy", "*_DataSet.txt", "oof_*_seed*.csv"):
-        matches = list(REPO_ROOT.rglob(bad_suffix))
-        assert not matches, f"Forbidden raw/checkpoint artifact found: {matches}"
+        matches = [m for m in REPO_ROOT.rglob(bad_suffix) if not _is_ignored(m)]
+        assert not matches, (
+            f"Forbidden raw/checkpoint artifact in a committable path: {matches}"
+        )
 
     gi = (REPO_ROOT / ".gitignore").read_text(encoding="utf-8")
     for pattern in ("data/raw/", "data/processed/", "data/embeddings/", "data/splits/", "outputs/"):

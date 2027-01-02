@@ -2,8 +2,9 @@
 numpy>=1.24,<3.0
 pandas>=2.0
 scipy>=1.11
-# Pinned: StratifiedGroupKFold fold assignment (Track A/B splits) changes across
-# scikit-learn releases; 1.7.2 is the version recorded in results/exp402 provenance.
+# Pinned exactly: StratifiedGroupKFold(shuffle=True) fold assignment changes
+# across scikit-learn releases, so the Track A/B split hashes are only
+# reproducible at 1.7.2 (the version recorded in results/exp402 provenance).
 scikit-learn==1.7.2
 biopython>=1.81
 tqdm>=4.65

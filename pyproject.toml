@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hiv-esm2-research"
+version = "3.1.2"
+description = "Joint multi-drug protein language modelling for HIV-1 drug resistance prediction over frozen ESM-2 embeddings"
+readme = "README.md"
+requires-python = ">=3.10,<3.12"
+license = { file = "LICENSE" }
+keywords = [
+    "HIV-1", "drug resistance", "protein language model", "ESM-2",
+    "multi-task learning", "bioinformatics",
+]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+]
+
+# Floors only. For the exact versions under which the published aggregate
+# tables were verified, install requirements-lock.txt instead.
+#
+# NOTE on scikit-learn: StratifiedGroupKFold(shuffle=True) fold hashes
+# reported in docs/reproducibility.md are stable only up to 1.7.2. The upper
+# bound below is load-bearing for Tier 1 verification, not cosmetic.
+dependencies = [
+    "numpy>=1.24,<3.0",
+    "pandas>=2.0",
+    "scipy>=1.11",
+    "scikit-learn==1.7.2",
+    "biopython>=1.81",
+    "torch>=2.1",
+    "xgboost>=2.0",
+    "matplotlib>=3.7",
+    "seaborn>=0.13",
+]
+
+[project.optional-dependencies]
+notebooks = ["jupyter>=1.0", "nbformat>=5.7", "nbconvert>=7.0"]
+dev = ["pytest>=7.4"]
+
+[project.urls]
+Repository = "https://github.com/jyothikacodes/HIV-ESM2-Research"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

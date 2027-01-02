@@ -129,3 +129,14 @@ temp/
 !requirements.txt
 !requirements-esm2.txt
 !environment.yml
+
+# Manuscript drafts: only the submission candidate is tracked. Earlier revisions
+# (v5-v11) stay on disk for diffing but are not committed, to keep clone size down.
+HIV-ESM2-Manuscript-v5.docx
+HIV-ESM2-Manuscript-v6.docx
+HIV-ESM2-Manuscript-v7.docx
+HIV-ESM2-Manuscript-v8.docx
+HIV-ESM2-Manuscript-v9.docx
+HIV-ESM2-Manuscript-v10.docx
+HIV-ESM2-Manuscript-v11.docx
+~$*.docx
