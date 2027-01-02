@@ -8,7 +8,7 @@ the detail Section 4.3 and Supplementary S3 depend on, which the previous
 four-panel figure did not show.
 
 Every shape, equation, count and parameter total on the figure is taken from the
-manuscript (Sections 4.2-4.7, 5.1) and from src/models/joint_multidrug.py. The
+manuscript (Sections 4.2-4.6, 5.1) and from src/models/joint_multidrug.py. The
 script reads no data and fits nothing; it is a drawing, and is deterministic.
 
 The canvas is laid out at the final print size, so every point size written here

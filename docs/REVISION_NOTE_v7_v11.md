@@ -240,7 +240,7 @@ confirm it looks right**, since this is the only change in v10 that touches runn
 - 7 images, 7 embedded fonts, 8 tables preserved.
 - `scripts/analysis/generate_figure1_architecture.py` reads no data and fits nothing. It
   is a drawing, and is deterministic: the shapes, equations, counts and parameter totals
-  on it are transcribed from Sections 4.2–4.7 and 5.1 and from
+  on it are transcribed from Sections 4.2–4.6 and 5.1 and from
   `src/models/joint_multidrug.py`. If you change the model, the figure will not notice —
   check it by hand.
 
@@ -251,3 +251,27 @@ confirm it looks right**, since this is the only change in v10 that touches runn
   replace. It states the drop-three result rather than hiding it; that is deliberate.
 - The pull request on `feat/prediction-deposit-and-verification` still has to be opened
   by hand (no `gh` CLI and no API token in this environment).
+
+## 8. v11 — one numbering defect closed
+
+Found by a cross-reference audit of v10, not by a reader.
+
+**Section 4 skipped 4.5.** When EXP-402's architecture section moved from main-text
+§4.5 to Supplementary S1 in v6, the following headings kept their original numbers, so
+v6 through v10 ran 4.1, 4.2, 4.3, 4.4, **4.6**, 4.7 with a visible gap. v11 renumbers
+`4.6 Training Objective` → `4.5` and `4.7 Matched Comparators` → `4.6`, and follows the
+two in-text cross-references (`(Section 4.6)` in the masked-loss discussion of §2.2 and
+`Section 4.7.` in the common-pipeline paragraph of §4.1).
+
+Four run-level replacements, each under an exact-count assertion that aborts without
+saving. A number-frequency diff of v10 against v11 shows exactly the intended change —
+`4.7` twice out, `4.5` twice in, `4.6` unchanged because two of each moved. 7 images,
+7 embedded fonts, 8 tables and 202 paragraphs preserved; the file is byte-identical in
+size. No table value, statistic or result differs.
+
+A full audit of v11 now reports: **no numbering gaps in any section**, Figures 1–5 and
+Tables 1–6 referenced with no dangling Table 7/8 or Figure 6/7, Supplementary S1–S4
+present and referenced, all 30 references cited at least once with none cited above 30,
+and no leftover TODO/TBD text. The only placeholder left anywhere is the Zenodo DOI.
+
+**v11 is the submission candidate.** v10 joins v5–v9 as an untracked local draft.

@@ -106,7 +106,7 @@ redo it. Already present before I touched anything:
 - Section 1.4(a) already said "Joint modelling of HIV drugs is itself established [12,13,16,17]"
 - Section 2.2 already existed, with Heider, Riemenschneider, Yilmaz and Arslan
 - Table 1 already had a "Prior multi-drug HIV models" column
-- Section 4.7 already had the paragraph reconciling `EXP401_Joint` / `M01_Matched` with
+- Section 4.7 (renumbered 4.6 in v11) already had the paragraph reconciling `EXP401_Joint` / `M01_Matched` with
   the prose names — so the figure/prose naming mismatch was already fixed
 - Section 6.4 already had the LPV-vs-RPV optics sentence you asked me to add
 - Limitation (9) already flagged the analysis as exploratory
